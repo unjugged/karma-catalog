@@ -3,382 +3,1963 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karma - Game Catalog & Database</title>
+
+    <title>KARMA — Official Database</title>
+
+    <meta
+        name="description"
+        content="KARMA — official game database, updates, codes, clans, jutsu, weapons, talents and development."
+    >
+
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131d31;
-            --accent-color: #38bdf8;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #1e293b;
+            --bg: #08090d;
+            --panel: #0f1118;
+            --panel-hover: #151923;
+            --border: #232734;
+
+            --text: #f5f5f5;
+            --muted: #9298a6;
+
+            --red: #d71920;
+            --red-bright: #ff343b;
+
+            --common: #aeb7c4;
+            --rare: #61a5ff;
+            --legendary: #c47cff;
+            --exotic: #ffab52;
+            --mythical: #ff5f66;
+            --unobtainable: #777;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding: 20px;
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 80% 0%,
+                    rgba(215, 25, 32, 0.13),
+                    transparent 30%
+                ),
+                var(--bg);
+
+            color: var(--text);
         }
-        header {
-            text-align: center;
-            margin-bottom: 30px;
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
-        h1 {
-            color: var(--accent-color);
-            font-size: 2.5rem;
-            margin-bottom: 5px;
+
+        button,
+        input {
+            font: inherit;
         }
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 250px;
+
+            padding: 24px 16px;
+
+            background: rgba(9, 11, 16, 0.96);
+            border-right: 1px solid var(--border);
+
+            z-index: 50;
         }
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto 30px auto;
+
+        .logo {
+            padding: 5px 12px 28px;
+
+            font-size: 27px;
+            font-weight: 900;
+
+            letter-spacing: 5px;
         }
-        #searchInput {
+
+        .logo span {
+            color: var(--red-bright);
+        }
+
+        .nav-title {
+            margin: 20px 10px 8px;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+            color: #596171;
+        }
+
+        .nav-button {
             width: 100%;
-            padding: 14px 20px;
-            font-size: 1rem;
-            background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
+
+            border: 0;
+            background: transparent;
+
+            color: #929aaa;
+
+            text-align: left;
+
+            padding: 11px 13px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+            transition: 0.18s;
+        }
+
+        .nav-button:hover {
+            background: #151923;
+            color: white;
+        }
+
+        .nav-button.active {
+            background: #171b25;
+            color: white;
+
+            box-shadow:
+                inset 3px 0 var(--red);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            padding: 0 30px;
+
+            background: rgba(8, 9, 13, 0.88);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+
+            z-index: 40;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 650px;
+
+            padding: 12px 15px;
+
+            background: #11141c;
+            border: 1px solid var(--border);
             border-radius: 8px;
-            color: var(--text-main);
+
+            color: white;
             outline: none;
-            transition: border-color 0.2s;
         }
-        #searchInput:focus {
-            border-color: var(--accent-color);
+
+        .search:focus {
+            border-color: #454d5e;
         }
-        .section-title {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            margin: 30px 0 15px 0;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 5px;
+
+        .top-link {
+            color: #a9afbd;
+            font-size: 13px;
         }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--border);
+            border-radius: 8px;
+
+            padding: 11px 17px;
+
+            background: #121620;
+            color: white;
+
+            cursor: pointer;
+
+            transition: 0.18s;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+            border-color: #3d4555;
+        }
+
+        .button.red {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            padding: 100px 7vw 80px;
+
+            border-bottom: 1px solid var(--border);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(215, 25, 32, 0.08),
+                    transparent 55%
+                );
+        }
+
+        .eyebrow {
+            color: var(--red-bright);
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            margin: 14px 0;
+
+            font-size: clamp(55px, 9vw, 110px);
+            line-height: 0.88;
+
+            letter-spacing: -5px;
+        }
+
+        .hero h1 span {
+            color: var(--red-bright);
+        }
+
+        .hero-description {
+            max-width: 720px;
+
+            color: var(--muted);
+
+            font-size: 17px;
+            line-height: 1.7;
+
+            margin-bottom: 26px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 45px 7vw;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 27px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           CARDS
+        ========================= */
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-            max-width: 1200px;
-            margin: 0 auto;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 12px;
         }
+
         .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 15px;
-            transition: transform 0.2s, border-color 0.2s;
+            background:
+                linear-gradient(
+                    180deg,
+                    #121620,
+                    #0e1118
+                );
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            padding: 18px;
+
+            transition: 0.18s;
         }
+
         .card:hover {
             transform: translateY(-2px);
-            border-color: var(--accent-color);
+            border-color: #3c4455;
         }
+
         .card h3 {
-            font-size: 1.1rem;
             margin-bottom: 8px;
-            color: #fff;
         }
+
+        .card p {
+            color: var(--muted);
+
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        /* =========================
+           BADGES
+        ========================= */
+
         .badge {
             display: inline-block;
-            padding: 3px 8px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            border-radius: 4px;
+
+            margin-bottom: 10px;
+
+            padding: 4px 8px;
+
+            border-radius: 5px;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+
+            background: #252b37;
+        }
+
+        .Common {
+            color: var(--common);
+        }
+
+        .Rare {
+            color: var(--rare);
+        }
+
+        .Legendary {
+            color: var(--legendary);
+        }
+
+        .Exotic {
+            color: var(--exotic);
+        }
+
+        .Mythical {
+            color: var(--mythical);
+        }
+
+        .Unobtainable {
+            color: var(--unobtainable);
+        }
+
+        /* =========================
+           DATABASE
+        ========================= */
+
+        .database {
+            display: grid;
+
+            grid-template-columns:
+                220px
+                1fr;
+
+            gap: 15px;
+        }
+
+        .filters {
+            height: max-content;
+
+            position: sticky;
+            top: 90px;
+
+            background: #0d1118;
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            padding: 10px;
+        }
+
+        .filter {
+            width: 100%;
+
+            padding: 9px;
+
+            border: 0;
+            border-radius: 6px;
+
+            background: transparent;
+
+            color: #929aaa;
+
+            text-align: left;
+
+            cursor: pointer;
+        }
+
+        .filter:hover {
+            background: #171c26;
+            color: white;
+        }
+
+        .database-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 12px;
+        }
+
+        /* =========================
+           CODES
+        ========================= */
+
+        .code-card {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .copy-button {
+            flex-shrink: 0;
+
+            border: 1px solid #353e4d;
+            border-radius: 6px;
+
+            padding: 7px 10px;
+
+            background: #191f2b;
+            color: white;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           DEVELOPMENT BOARD
+        ========================= */
+
+        .board {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(220px, 1fr));
+
+            gap: 12px;
+
+            overflow-x: auto;
+        }
+
+        .board-column {
+            min-height: 200px;
+
+            padding: 12px;
+
+            background: #0b0f15;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .board-column h3 {
+            margin: 0 5px 13px;
+
+            color: #aeb5c2;
+
+            font-size: 11px;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+        }
+
+        .task {
+            padding: 12px;
+
             margin-bottom: 8px;
-            background: #1e293b;
-            color: var(--text-muted);
+
+            border: 1px solid #252d3a;
+            border-radius: 7px;
+
+            background: #151a24;
+
+            font-size: 13px;
         }
-        .badge.Common { background: #334155; color: #cbd5e1; }
-        .badge.Rare { background: #1e3a8a; color: #93c5fd; }
-        .badge.Legendary { background: #701a75; color: #f0abfc; }
-        .badge.Exotic, .badge.Mythical { background: #78350f; color: #fde68a; }
-        ul.ability-list {
-            list-style-type: none;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+
+        .task small {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #747e8d;
         }
-        ul.ability-list li {
-            padding: 2px 0;
+
+        /* =========================
+           LINKS
+        ========================= */
+
+        .link-card {
+            cursor: pointer;
         }
-        .hidden { display: none !important; }
-    </style>
-</head>
-<body>
 
-    <header>
-        <h1>Karma Database</h1>
-        <p class="subtitle">Official live documentation for clans, eyes, jutsus, weapons, and items.</p>
-    </header>
+        /* =========================
+           FOOTER
+        ========================= */
 
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search for any clan, jutsu, weapon, or item..." onkeyup="filterCatalog()">
-    </div>
+        footer {
+            padding: 35px 7vw;
 
-    <div id="catalogContainer">
-        <!-- Clans Section -->
-        <h2 class="section-title">Clans</h2>
-        <div class="grid" id="clansGrid">
-            <div class="card" data-name="lee leaf common speed blitz right left goodnight bullet barrage drunk fists fighters wraps">
-                <h3>Lee</h3>
-                <span class="badge Common">Common (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Speed Blitz (Rank 5)</li>
-                    <li>Right Left Goodnight (Rank 8)</li>
-                    <li>Bullet Barrage (Rank 12)</li>
-                    <li>Drunk Fists (Rank 12)</li>
-                    <li>Fighters Wraps (Rank 12)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="sarutobi leaf common staff burning ash flamethrower hidden ash staff thrust monkey sweep staff barrage">
-                <h3>Sarutobi</h3>
-                <span class="badge Common">Common (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Staff (Rank 5)</li>
-                    <li>Burning Ash (Rank 5)</li>
-                    <li>Flamethrower (Rank 5)</li>
-                    <li>Hidden Ash (Rank 8)</li>
-                    <li>Staff Thrust (Rank 8)</li>
-                    <li>Monkey Sweep (Rank 16)</li>
-                    <li>Staff Barrage (Rank 20)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="senju leaf rare thrusting wood wood clone tree binding wood prison wood release">
-                <h3>Senju</h3>
-                <span class="badge Rare">Rare (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Thrusting Wood (Rank 5)</li>
-                    <li>Wood Clone (Rank 7)</li>
-                    <li>Tree Binding (Rank 10)</li>
-                    <li>Wood Prison (Rank 14)</li>
-                    <li>Wood Release (Rank 20)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="uzumaki leaf rare chain suppression adamantine sealing chains uzumaki barrage healing factor">
-                <h3>Uzumaki</h3>
-                <span class="badge Rare">Rare (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Adamantine Sealing Chains (Rank 5)</li>
-                    <li>Chain Suppression (Rank 10)</li>
-                    <li>Uzumaki Barrage (Rank 12)</li>
-                    <li>Enhanced Healing Factor (Passive)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="uchiha legendary sharingan copy uchiha sword lions barrage kunai assault sharingan genjutsu focus on me">
-                <h3>Uchiha</h3>
-                <span class="badge Legendary">Legendary | Sharingan</span>
-                <ul class="ability-list">
-                    <li>Copy (Rank 5)</li>
-                    <li>Uchiha Sword (Rank 1)</li>
-                    <li>Lions Barrage (Rank 5)</li>
-                    <li>Kunai Assault (Rank 8)</li>
-                    <li>Sharingan Genjutsu (Rank 12)</li>
-                    <li>Focus On Me (Rank 12)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="hyuga legendary byakugan gentle fist byakugan upgrade 1 rotation vacuum palm 64 palms">
-                <h3>Hyuga</h3>
-                <span class="badge Legendary">Legendary | Byakugan</span>
-                <ul class="ability-list">
-                    <li>Gentle Fist (Rank 5)</li>
-                    <li>Byakugan Upgrade 1 & 2</li>
-                    <li>Rotation & Vacuum Palm</li>
-                    <li>64 Palms (Rank 12)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="nara shadow possession shadow strangle shadow imitation shadow sewing">
-                <h3>Nara</h3>
-                <span class="badge Rare">Rare (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Shadow Imitation (Rank 5)</li>
-                    <li>Shadow Possession (Rank 8)</li>
-                    <li>Shadow Strangle (Rank 12)</li>
-                    <li>Shadow Sewing (Rank 18)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="akimichi human boulder partial multi size bullet tank">
-                <h3>Akimichi</h3>
-                <span class="badge Rare">Rare (Leaf)</span>
-                <ul class="ability-list">
-                    <li>Partial Multi-Size (Rank 5)</li>
-                    <li>Human Boulder (Rank 10)</li>
-                    <li>Bullet Tank (Rank 15)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="gojo exotic sixeyes six eyes lapse blue infinite crush reversed cursed technique red">
-                <h3>Gojo</h3>
-                <span class="badge Exotic">Exotic | SixEyes</span>
-                <ul class="ability-list">
-                    <li>Lapse Blue (Rank 2)</li>
-                    <li>Infinite Crush (Rank 8)</li>
-                    <li>Reversed Cursed Technique: Red (Rank 16)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="otsutsuki exotic blood kunai otsu room otsu warp otsu flight">
-                <h3>Otsutsuki</h3>
-                <span class="badge Exotic">Exotic</span>
-                <ul class="ability-list">
-                    <li>Blood Kunai (Rank 1)</li>
-                    <li>Otsu Room (Rank 30)</li>
-                    <li>Otsu Warp (Rank 12) | Otsu Flight (Rank 4)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="kamizuru bee insect swarm hive trap">
-                <h3>Kamizuru</h3>
-                <span class="badge Common">Common</span>
-                <ul class="ability-list">
-                    <li>Insect Swarm (Rank 5)</li>
-                    <li>Hive Trap (Rank 10)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="hoshigaki shark water bullet executioner blade">
-                <h3>Hoshigaki</h3>
-                <span class="badge Rare">Rare</span>
-                <ul class="ability-list">
-                    <li>Water Bullet (Rank 5)</li>
-                    <li>Shark Bomb (Rank 12)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="kaguya bone ash dance dead bone pulse">
-                <h3>Kaguya</h3>
-                <span class="badge Legendary">Legendary</span>
-                <ul class="ability-list">
-                    <li>Dance of the Seedling Fern (Rank 10)</li>
-                    <li>Dead Bone Pulse (Rank 5)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="kazekage sand control desert coffin funeral">
-                <h3>Kazekage</h3>
-                <span class="badge Legendary">Legendary</span>
-                <ul class="ability-list">
-                    <li>Sand Shield (Rank 5)</li>
-                    <li>Desert Coffin (Rank 10)</li>
-                    <li>Sand Burial (Rank 15)</li>
-                </ul>
-            </div>
-            <div class="card" data-name="yuki ice release mirrors crystal ice">
-                <h3>Yuki</h3>
-                <span class="badge Rare">Rare</span>
-                <ul class="ability-list">
-                    <li>Demonic Mirroring Ice Crystals (Rank 10)</li>
-                    <li>Senbon Needle Rain (Rank 5)</li>
-                </ul>
-            </div>
-        </div>
+            border-top: 1px solid var(--border);
 
-        <!-- Weapons Section -->
-        <h2 class="section-title">Weapons</h2>
-        <div class="grid" id="weaponsGrid">
-            <div class="card" data-name="yamato mythical weapon sword">
-                <h3>Yamato</h3>
-                <span class="badge Mythical">Mythical</span>
-            </div>
-            <div class="card" data-name="samehada legendary weapon sword shark">
-                <h3>Samehada</h3>
-                <span class="badge Legendary">Legendary</span>
-            </div>
-            <div class="card" data-name="inverted spear of heaven mythical weapon dagger">
-                <h3>Inverted Spear Of Heaven</h3>
-                <span class="badge Mythical">Mythical</span>
-            </div>
-            <div class="card" data-name="true zangetsu exotic weapon kurosaki sword">
-                <h3>True Zangetsu</h3>
-                <span class="badge Exotic">Exotic</span>
-            </div>
-            <div class="card" data-name="executioners blade legendary weapon buster sword">
-                <h3>Executioner's Blade</h3>
-                <span class="badge Legendary">Legendary</span>
-            </div>
-            <div class="card" data-name="gunbai legendary weapon fan madara">
-                <h3>Gunbai Fan</h3>
-                <span class="badge Legendary">Legendary</span>
-            </div>
-            <div class="card" data-name="kubikiribocho executioner blade sword">
-                <h3>Kubikiribocho</h3>
-                <span class="badge Legendary">Legendary</span>
-            </div>
-            <div class="card" data-name="hiramekarei dual sword weapon">
-                <h3>Hiramekarei</h3>
-                <span class="badge Legendary">Legendary</span>
-            </div>
-            <div class="card" data-name="nuibao sewing needle thread weapon">
-                <h3>Nuibari</h3>
-                <span class="badge Rare">Rare</span>
-            </div>
-            <div class="card" data-name="kabutowari helmet splitter axe hammer">
-                <h3>Kabutowari</h3>
-                <span class="badge Rare">Rare</span>
-            </div>
-            <div class="card" data-name="shibuki explosion scroll sword">
-                <h3>Shibuki</h3>
-                <span class="badge Rare">Rare</span>
-            </div>
-            <div class="card" data-name="kunai common weapon basic">
-                <h3>Kunai</h3>
-                <span class="badge Common">Common</span>
-            </div>
-            <div class="card" data-name="shuriken common weapon projectile">
-                <h3>Shuriken</h3>
-                <span class="badge Common">Common</span>
-            </div>
-        </div>
+            color: #626b7b;
 
-        <!-- Talents Section -->
-        <h2 class="section-title">Talents & Special</h2>
-        <div class="grid" id="talentsGrid">
-            <div class="card" data-name="zeus blessing legendary talent">
-                <h3>Zeus' Blessing</h3>
-                <span class="badge Legendary">Legendary Talent</span>
-            </div>
-            <div class="card" data-name="lightning speed rare talent">
-                <h3>Lightning Speed</h3>
-                <span class="badge Rare">Rare Talent</span>
-            </div>
-            <div class="card" data-name="fearless common talent">
-                <h3>Fearless</h3>
-                <span class="badge Common">Common Talent</span>
-            </div>
-            <div class="card" data-name="reanimated special talent">
-                <h3>Reanimated</h3>
-                <span class="badge Exotic">Special Talent</span>
-            </div>
-            <div class="card" data-name="sage mode mythical transformation talent">
-                <h3>Sage Mode</h3>
-                <span class="badge Mythical">Mythical Transformation</span>
-            </div>
-            <div class="card" data-name="eight gates inner gate release">
-                <h3>Eight Gates Release</h3>
-                <span class="badge Mythical">Mythical Transformation</span>
-            </div>
-            <div class="card" data-name="curse mark heaven earth sound ninja">
-                <h3>Curse Mark (Heaven/Earth)</h3>
-                <span class="badge Legendary">Legendary Talent</span>
-            </div>
-            <div class="card" data-name="jinchuriki tailed beast host">
-                <h3>Jinchuriki Host</h3>
-                <span class="badge Mythical">Exotic Transformation</span>
-            </div>
-        </div>
-    </div>
+            font-size: 12px;
+        }
 
-    <script>
-        function filterCatalog() {
-            let input = document.getElementById('searchInput').value.toLowerCase();
-            let cards = document.getElementsByClassName('card');
+        /* =========================
+           RESPONSIVE
+        ========================= */
 
-            for (let i = 0; i < cards.length; i++) {
-                let cardData = cards[i].getAttribute('data-name');
-                let cardText = cards[i].innerText.toLowerCase();
-                
-                if (cardData.includes(input) || cardText.includes(input)) {
-                    cards[i].classList.remove('hidden');
-                } else {
-                    cards[i].classList.add('hidden');
-                }
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 70px;
+
+                padding: 18px 9px;
+            }
+
+            .logo {
+                text-align: center;
+
+                font-size: 0;
+            }
+
+            .logo::after {
+                content: "K";
+
+                color: var(--red);
+
+                font-size: 26px;
+                font-weight: 900;
+            }
+
+            .nav-title {
+                display: none;
+            }
+
+            .nav-button {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .nav-button::before {
+                content: "•";
+
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .database {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                position: static;
+            }
+
+            .board {
+                grid-template-columns:
+                    repeat(4, 240px);
             }
         }
-    </script>
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>K</span>ARMA
+        </div>
+
+        <div class="nav">
+
+            <div class="nav-title">
+                MAIN
+            </div>
+
+            <button
+                class="nav-button active"
+                onclick="scrollToSection('home', this)"
+            >
+                Home
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="scrollToSection('updates', this)"
+            >
+                Updates
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="scrollToSection('codes', this)"
+            >
+                Codes
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="scrollToSection('database', this)"
+            >
+                Database
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="scrollToSection('development', this)"
+            >
+                Development
+            </button>
+
+            <div class="nav-title">
+                COMMUNITY
+            </div>
+
+            <button
+                class="nav-button"
+                onclick="window.open(
+                    'https://discord.gg/WYE3rpg6GH',
+                    '_blank'
+                )"
+            >
+                Discord
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="scrollToSection('rules', this)"
+            >
+                Rules
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="window.open(
+                    'https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit',
+                    '_blank'
+                )"
+            >
+                Staff Applications
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <input
+                id="globalSearch"
+                class="search"
+                type="text"
+                placeholder="Search clans, eyes, jutsu, weapons, talents..."
+                oninput="searchDatabase(this.value)"
+            >
+
+            <a
+                class="top-link"
+                href="https://discord.gg/WYE3rpg6GH"
+                target="_blank"
+            >
+                Discord
+            </a>
+
+            <a
+                class="button red"
+                href="https://www.roblox.com/games/129985947211110/KARMA"
+                target="_blank"
+            >
+                Play Now
+            </a>
+
+        </header>
+
+
+        <!-- =========================
+             HOME
+        ========================== -->
+
+        <div id="home">
+
+            <div class="hero">
+
+                <div class="eyebrow">
+                    KARMA // OFFICIAL DATABASE
+                </div>
+
+                <h1>
+                    ENTER THE
+                    <br>
+                    <span>WORLD OF KARMA.</span>
+                </h1>
+
+                <p class="hero-description">
+                    The official KARMA community hub for game information,
+                    clans, dōjutsu, jutsu, weapons, talents, items,
+                    codes, updates and development.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        class="button red"
+                        href="https://www.roblox.com/games/129985947211110/KARMA"
+                        target="_blank"
+                    >
+                        PLAY NOW
+                    </a>
+
+                    <a
+                        class="button"
+                        href="https://discord.gg/WYE3rpg6GH"
+                        target="_blank"
+                    >
+                        JOIN DISCORD
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <section>
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>
+                            Database
+                        </h2>
+
+                        <p>
+                            Everything players need to know.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="grid">
+
+                    <div class="card">
+                        <span class="badge Legendary">
+                            47+
+                        </span>
+
+                        <h3>
+                            Clans
+                        </h3>
+
+                        <p>
+                            Clans, abilities, rarity,
+                            villages and progression.
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <span class="badge Exotic">
+                            38
+                        </span>
+
+                        <h3>
+                            Dōjutsu
+                        </h3>
+
+                        <p>
+                            Sharingan, Mangekyō,
+                            EMS and special eyes.
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <span class="badge Rare">
+                            100+
+                        </span>
+
+                        <h3>
+                            Jutsu
+                        </h3>
+
+                        <p>
+                            Taijutsu, Kenjutsu,
+                            elemental and medical jutsu.
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <span class="badge Mythical">
+                            55+
+                        </span>
+
+                        <h3>
+                            Weapons
+                        </h3>
+
+                        <p>
+                            Weapons and combat styles.
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <span class="badge Legendary">
+                            150+
+                        </span>
+
+                        <h3>
+                            Accessories
+                        </h3>
+
+                        <p>
+                            Headgear, cloaks, armor,
+                            rings, hair and cosmetics.
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <span class="badge Rare">
+                            39
+                        </span>
+
+                        <h3>
+                            Talents
+                        </h3>
+
+                        <p>
+                            Common, Rare, Legendary
+                            and Special talents.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =========================
+             UPDATES
+        ========================== -->
+
+        <section id="updates">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Updates
+                    </h2>
+
+                    <p>
+                        Development logs and patch information.
+                    </p>
+
+                </div>
+
+                <a
+                    class="button"
+                    href="https://docs.google.com/document/d/1lHEvhHCF6Jtkwa0C-iBIm37vnf5bachsSxYgMGtJpYA/edit"
+                    target="_blank"
+                >
+                    Update Log
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <span class="badge">
+                    LIVE
+                </span>
+
+                <h3>
+                    KARMA Development
+                </h3>
+
+                <p>
+                    Latest updates, balance changes,
+                    bug fixes and development information
+                    will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CODES
+        ========================== -->
+
+        <section id="codes">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Codes
+                    </h2>
+
+                    <p>
+                        Current codes documented from the game.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="grid"
+                id="codesGrid"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             DATABASE
+        ========================== -->
+
+        <section id="database">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Game Database
+                    </h2>
+
+                    <p id="databaseCount">
+                        Loading clans...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="database">
+
+
+                <div class="filters">
+
+                    <button
+                        class="filter"
+                        onclick="filterClans('all')"
+                    >
+                        All Clans
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterClans('Common')"
+                    >
+                        Common
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterClans('Rare')"
+                    >
+                        Rare
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterClans('Legendary')"
+                    >
+                        Legendary
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterClans('Exotic')"
+                    >
+                        Exotic
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="database-grid"
+                        id="clanGrid"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DEVELOPMENT
+        ========================== -->
+
+        <section id="development">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Development
+                    </h2>
+
+                    <p>
+                        KARMA's Trello-style development board.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="board">
+
+
+                <div class="board-column">
+
+                    <h3>
+                        Planned
+                    </h3>
+
+                    <div class="task">
+                        New World Content
+
+                        <small>
+                            World
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        New Bosses
+
+                        <small>
+                            Bosses
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        New Events
+
+                        <small>
+                            Events
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="board-column">
+
+                    <h3>
+                        In Progress
+                    </h3>
+
+                    <div class="task">
+                        Combat Improvements
+
+                        <small>
+                            Combat
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        Clan Expansion
+
+                        <small>
+                            Clans
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        Website Database
+
+                        <small>
+                            Website
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="board-column">
+
+                    <h3>
+                        Testing
+                    </h3>
+
+                    <div class="task">
+                        Dōjutsu Systems
+
+                        <small>
+                            Progression
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        Jutsu Updates
+
+                        <small>
+                            Combat
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="board-column">
+
+                    <h3>
+                        Completed
+                    </h3>
+
+                    <div class="task">
+                        Base Database
+
+                        <small>
+                            Documentation
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        Code Tracking
+
+                        <small>
+                            Community
+                        </small>
+                    </div>
+
+                    <div class="task">
+                        Core Rank System
+
+                        <small>
+                            Progression
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RULES
+        ========================== -->
+
+        <section id="rules">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Resources
+                    </h2>
+
+                    <p>
+                        Official Karma documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid">
+
+
+                <a
+                    class="card"
+                    href="https://docs.google.com/document/d/1nZGFNrYjZIqSnVUQnzUZE6Q1uM2DAyMgdP3cs_MX6II/edit"
+                    target="_blank"
+                >
+
+                    <h3>
+                        In-Game & Discord Rules
+                    </h3>
+
+                    <p>
+                        View the official rules.
+                    </p>
+
+                </a>
+
+
+                <a
+                    class="card"
+                    href="https://docs.google.com/document/d/1JNNpE99Nesq6tNfp3yZO5pp4P6l-K-7t3-poS0A363I/edit"
+                    target="_blank"
+                >
+
+                    <h3>
+                        Karma Spec List
+                    </h3>
+
+                    <p>
+                        Technical and gameplay specifications.
+                    </p>
+
+                </a>
+
+
+                <a
+                    class="card"
+                    href="https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit"
+                    target="_blank"
+                >
+
+                    <h3>
+                        Staff Applications
+                    </h3>
+
+                    <p>
+                        Apply to join the Karma staff team.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            KARMA — Official Game Database & Community Hub
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    /*
+    =========================================
+    KARMA DATABASE
+    =========================================
+
+    Add additional clans here.
+
+    Format:
+
+    [
+        "Clan Name",
+        "Rarity",
+        "Village",
+        "Ability 1, Ability 2, Ability 3"
+    ]
+
+    */
+
+    const clans = [
+
+        [
+            "Lee",
+            "Common",
+            "Leaf",
+            "Speed Blitz, Right Left Goodnight, Bullet Barrage, Drunk Fists, Fighters Wraps"
+        ],
+
+        [
+            "Sarutobi",
+            "Common",
+            "Leaf",
+            "Staff, Burning Ash, Flamethrower, Hidden Ash, Staff Thrust, Monkey Sweep, Staff Barrage"
+        ],
+
+        [
+            "Senju",
+            "Rare",
+            "Leaf",
+            "Thrusting Wood, Wood Clone, Tree Binding, Wood Prison, Wood Release"
+        ],
+
+        [
+            "Akimichi",
+            "Rare",
+            "Leaf",
+            "Barrage, Butterfly Wings, Spiky Human Boulder, Double Arm Slam, Heavy Body Slam"
+        ],
+
+        [
+            "Uchiha",
+            "Legendary",
+            "Leaf",
+            "Copy, Uchiha Sword, Lions Barrage, Kunai Assault, Sharingan Genjutsu, Focus On Me"
+        ],
+
+        [
+            "Hyuga",
+            "Legendary",
+            "Leaf",
+            "Gentle Fist, Byakugan Upgrade 1, Byakugan Upgrade 2, Rotation, Vacuum Palm, 64 Palms"
+        ],
+
+        [
+            "Nara",
+            "Legendary",
+            "Leaf",
+            "Shadow Possession, Shadow Paralysis, Shadow Encase"
+        ],
+
+        [
+            "Oribe",
+            "Common",
+            "Sand",
+            "Scorch Orbs, Scorch Orb Barrage, Scorch Homing Orb, Aerial Shots"
+        ],
+
+        [
+            "Kazesuna",
+            "Rare",
+            "Sand",
+            "Sand Explosion, Rising Dunes, Sand Coffin, Sand Armor, Sand Spikes, Sandy Surge, Sand Trap"
+        ],
+
+        [
+            "Namikaze",
+            "Legendary",
+            "Sand",
+            "Raijin Kunai, Raijin Strikes, Rasengan, Raijin Kunai Throw"
+        ],
+
+        [
+            "Suzumura",
+            "Common",
+            "Mist",
+            "Bubble Burst, Bubble Swamp, Bubble Field, Bubble Assault, Sealed Bubble"
+        ],
+
+        [
+            "Yuki",
+            "Rare",
+            "Mist",
+            "Demonic Ice Mirrors, Ice Eruption, Slamming Ice Hammer, Piercing Ice"
+        ],
+
+        [
+            "Hozuki",
+            "Rare",
+            "Mist",
+            "Hydrification, Water Gun, Water Rifle, Water Machine Gun, Lurking Dive"
+        ],
+
+        [
+            "Hoshigaki",
+            "Legendary",
+            "Mist",
+            "Dive, Shark Blast, Water Pool, Hydro Thrust, Water Wave, Seeking Sharks, Thousand Eating Sharks"
+        ],
+
+        [
+            "Kamizuru",
+            "Common",
+            "Stone",
+            "Bee Release, Bees Barrage, Hive, Homing Hive, Bee Torment"
+        ],
+
+        [
+            "Kaguya",
+            "Rare",
+            "Stone",
+            "Bone Guard, Bone Shrapnel, Bone Sword, Piercing Bone, Bone Field, Bracken Dance"
+        ],
+
+        [
+            "Uzumaki",
+            "Legendary",
+            "Stone",
+            "Chain Seal, Chain Trap, Chain Pull, Chain Pierce, Rasengan, Vanishing Rasengan, Rasengan Clone, Rasenshuriken"
+        ],
+
+        [
+            "Aburame",
+            "Common",
+            "Cloud",
+            "Firefly, Swarm, Spider Web, Parasitic Spider, Beetle Prison, Beetle Armor, Beetles Impact"
+        ],
+
+        [
+            "Yotsuki",
+            "Rare",
+            "Cloud",
+            "Laser Charging Barrage, Laser Circus, Laser Volley"
+        ],
+
+        [
+            "Hatake",
+            "Rare",
+            "Cloud",
+            "Triple Lightning Strike, Amplification, Volt Pull, Headhunter, Striking Impact"
+        ],
+
+        [
+            "Rai",
+            "Legendary",
+            "Cloud",
+            "Ragnarok, Lightning Stomp, Lariat, Lightning Cloak 2"
+        ],
+
+        [
+            "Chinoike",
+            "Legendary",
+            "Cloud",
+            "Blood Spikes, Exploding Human Technique, Ketsuryugan Genjutsu, Blood Dragons"
+        ],
+
+        [
+            "Gojo",
+            "Exotic",
+            "Special",
+            "Lapse Blue, Infinite Crush, Reversed Cursed Technique: Red"
+        ],
+
+        [
+            "Tengoku",
+            "Exotic",
+            "Special",
+            "God Sage, Divine Conqueror"
+        ],
+
+        [
+            "Ryuken",
+            "Exotic",
+            "Special",
+            "Raioken, Thunderstep, Raiko, Voltage Break, Flash Impact"
+        ],
+
+        [
+            "Yamakura",
+            "Exotic",
+            "Special",
+            "Mind Transfer, Mind Disturbance, Stop Hitting Yourself, Mental Link, Mind Prison"
+        ],
+
+        [
+            "Ito",
+            "Exotic",
+            "Special",
+            "Chakra Thread, Thread Bind, Thread Pull, Thread Trap, Thousand Thread Formation"
+        ],
+
+        [
+            "Kotetsu",
+            "Exotic",
+            "Special",
+            "Magnetic Pull, Magnetic Repulsion, Weapon Orbit, Polarity Shift, Magnetic Crush"
+        ],
+
+        [
+            "Senko",
+            "Exotic",
+            "Special",
+            "Celestial Sword, Light Crush, Light Kick, Radiant Kicks"
+        ],
+
+        [
+            "Emi",
+            "Exotic",
+            "Special",
+            "Dissaray, Time Skew, Chrono Defiance, Trickster"
+        ],
+
+        [
+            "Starlink",
+            "Exotic",
+            "Special",
+            "Link, Improved Link, Star-Enhanced Timer, Linked-Stars, Redirected Healing, Force Staff, Hand of God"
+        ],
+
+        [
+            "Zenin",
+            "Exotic",
+            "Special",
+            "Sweep, Overkill, Zero Point"
+        ],
+
+        [
+            "Deva",
+            "Exotic",
+            "Special",
+            "Deva Shatter, Deva Tremor, Outerversal Meteor"
+        ],
+
+        [
+            "Otsutsuki",
+            "Exotic",
+            "Special",
+            "Blood Kunai, Otsu Room, Otsu Warp, Otsu Flight"
+        ],
+
+        [
+            "Kurosaki",
+            "Exotic",
+            "Special",
+            "True Zangetsu, Getsuga, Scream, Cero"
+        ],
+
+        [
+            "Nachura",
+            "Exotic",
+            "Special",
+            "Blood Crest, Ground Smash, Blood Slice"
+        ],
+
+        [
+            "Kinuta",
+            "Exotic",
+            "Special",
+            "Disorienting Loop, Sound Blast"
+        ],
+
+        [
+            "Hagane",
+            "Exotic",
+            "Special",
+            "Impervious Armour, Black Rod, Periodic Hailstorm, Steel Beam, Steel Bullet"
+        ]
+
+    ];
+
+
+    /*
+    =========================================
+    CODES
+    =========================================
+    */
+
+    const codes = [
+
+        [
+            "KarmaRelease",
+            "Clan Reroll"
+        ],
+
+        [
+            "NewCode",
+            "Clan Reroll"
+        ],
+
+        [
+            "ELE67",
+            "Element 1 Reroll"
+        ],
+
+        [
+            "ELE68",
+            "Element 2 Reroll"
+        ],
+
+        [
+            "JuggFiles",
+            "+5 Skill Points"
+        ],
+
+        [
+            "KarmaUpdate0",
+            "Mythical Loot Scroll"
+        ],
+
+        [
+            "Release",
+            "Mythical Weapon Scroll"
+        ]
+
+    ];
+
+
+    /*
+    =========================================
+    RENDER CLANS
+    =========================================
+    */
+
+    function renderClans(list = clans) {
+
+        const grid =
+            document.getElementById("clanGrid");
+
+        grid.innerHTML = "";
+
+        list.forEach(clan => {
+
+            const [
+                name,
+                rarity,
+                village,
+                abilities
+            ] = clan;
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "card clan-card";
+
+            card.dataset.rarity =
+                rarity;
+
+            card.dataset.search =
+                clan.join(" ").toLowerCase();
+
+            card.innerHTML = `
+
+                <span class="badge ${rarity}">
+                    ${rarity} · ${village}
+                </span>
+
+                <h3>
+                    ${name}
+                </h3>
+
+                <p>
+                    ${abilities}
+                </p>
+
+            `;
+
+            grid.appendChild(card);
+
+        });
+
+        document.getElementById(
+            "databaseCount"
+        ).textContent =
+            `${list.length} clans currently documented`;
+
+    }
+
+
+    /*
+    =========================================
+    RENDER CODES
+    =========================================
+    */
+
+    function renderCodes() {
+
+        const grid =
+            document.getElementById("codesGrid");
+
+        grid.innerHTML = "";
+
+        codes.forEach(code => {
+
+            const [
+                value,
+                reward
+            ] = code;
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "card code-card";
+
+            card.innerHTML = `
+
+                <div>
+
+                    <span class="badge Rare">
+                        ACTIVE
+                    </span>
+
+                    <h3>
+                        ${value}
+                    </h3>
+
+                    <p>
+                        ${reward} · Rank 5+
+                    </p>
+
+                </div>
+
+                <button
+                    class="copy-button"
+                    onclick="copyCode(
+                        '${value}',
+                        this
+                    )"
+                >
+                    Copy
+                </button>
+
+            `;
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    /*
+    =========================================
+    COPY CODE
+    =========================================
+    */
+
+    function copyCode(
+        value,
+        button
+    ) {
+
+        navigator.clipboard
+            .writeText(value)
+            .then(() => {
+
+                button.textContent =
+                    "Copied";
+
+                setTimeout(() => {
+
+                    button.textContent =
+                        "Copy";
+
+                }, 1200);
+
+            });
+
+    }
+
+
+    /*
+    =========================================
+    FILTER
+    =========================================
+    */
+
+    function filterClans(rarity) {
+
+        const cards =
+            document.querySelectorAll(
+                ".clan-card"
+            );
+
+        cards.forEach(card => {
+
+            if (
+                rarity === "all" ||
+                card.dataset.rarity === rarity
+            ) {
+
+                card.style.display =
+                    "block";
+
+            } else {
+
+                card.style.display =
+                    "none";
+
+            }
+
+        });
+
+    }
+
+
+    /*
+    =========================================
+    GLOBAL SEARCH
+    =========================================
+    */
+
+    function searchDatabase(query) {
+
+        const search =
+            query
+                .toLowerCase()
+                .trim();
+
+        if (!search) {
+
+            renderClans();
+
+            return;
+
+        }
+
+        const results =
+            clans.filter(clan =>
+                clan
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(search)
+            );
+
+        renderClans(results);
+
+        document
+            .getElementById("database")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /*
+    =========================================
+    NAVIGATION
+    =========================================
+    */
+
+    function scrollToSection(
+        id,
+        button
+    ) {
+
+        const section =
+            document.getElementById(id);
+
+        if (!section) return;
+
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
+
+        document
+            .querySelectorAll(
+                ".nav-button"
+            )
+            .forEach(element =>
+                element.classList.remove(
+                    "active"
+                )
+            );
+
+        if (button) {
+
+            button.classList.add(
+                "active"
+            );
+
+        }
+
+    }
+
+
+    /*
+    =========================================
+    INITIALIZE
+    =========================================
+    */
+
+    renderClans();
+
+    renderCodes();
+
+</script>
+
 </body>
 </html>
