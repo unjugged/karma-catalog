@@ -5,410 +5,3651 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KARMA — Official Database</title>
 <meta name="description" content="KARMA — official game database, codes, updates, clans, dōjutsu, jutsu, weapons, accessories, talents, items, bosses and development roadmap.">
+
 <style>
-:root{--bg:#07090d;--panel:#0e1219;--panel2:#121822;--line:#222a36;--text:#f5f7fa;--muted:#8d98a8;--red:#d71920;--red2:#ff4349;--common:#d9dee7;--rare:#5da9ff;--legendary:#ffd54a;--exotic:#ffffff;--mythical:#b56cff;--unobtainable:#777}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% -10%,rgba(215,25,32,.16),transparent 35%),var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
-.layout{display:flex;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;padding:22px 14px;background:rgba(8,10,15,.96);border-right:1px solid var(--line);z-index:20;overflow:auto}.logo{font-size:28px;font-weight:900;letter-spacing:5px;padding:5px 10px 24px}.logo span{color:var(--red2)}.navlabel{font-size:10px;letter-spacing:2px;color:#596271;font-weight:800;margin:18px 10px 7px}.nav button{width:100%;padding:10px 12px;border:0;background:none;color:#919aaa;border-radius:7px;text-align:left;cursor:pointer}.nav button:hover,.nav button.active{background:#151b25;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red)}
-.main{margin-left:250px;width:calc(100% - 250px)}.topbar{position:sticky;top:0;height:70px;display:flex;align-items:center;gap:12px;padding:0 28px;background:rgba(7,9,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:15}.search{flex:1;max-width:760px;padding:12px 14px;background:#10141c;border:1px solid var(--line);border-radius:8px;color:#fff;outline:none}.search:focus{border-color:#4a5568}.toplink{font-size:13px;color:#a8b1bf}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid var(--line);border-radius:8px;background:#121720;color:#fff;cursor:pointer}.btn.red{background:var(--red);border-color:var(--red)}
-.hero{padding:90px 6vw 72px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(215,25,32,.08),transparent 55%)}.eyebrow{color:var(--red2);font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(58px,9vw,118px);line-height:.84;letter-spacing:-6px;margin:14px 0}.hero h1 span{color:var(--red2)}.hero p{max-width:740px;color:var(--muted);font-size:17px;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-section{padding:44px 6vw}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.sectionhead h2{margin:0;font-size:28px}.sectionhead p{margin:6px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{background:linear-gradient(180deg,#121823,#0e131b);border:1px solid var(--line);border-radius:10px;padding:18px;transition:.16s}.card:hover{transform:translateY(-2px);border-color:#3b4556}.card h3{margin:0 0 8px;color:#f5f5f5}.rarity-name.Common{color:#f5f5f5}.rarity-name.Rare{color:#5fa8ff}.rarity-name.Legendary{color:#ffd84d}.rarity-name.Exotic{color:#f5f5f5}.rarity-name.Mythical{color:#c77dff}.rarity-name.Unobtainable{color:#888}.card p{margin:0;color:var(--muted);line-height:1.55}.badge{display:inline-block;padding:4px 7px;border-radius:5px;background:#252d39;font-size:10px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;margin-bottom:10px}.Common{color:var(--common)}.Rare{color:var(--rare)}.Legendary{color:var(--legendary)}.Exotic{color:var(--exotic)}.Mythical{color:var(--mythical)}.Unobtainable{color:var(--unobtainable)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#11161f;color:#9ba5b5;cursor:pointer}.tab:hover,.tab.active{background:#1a202b;color:#fff;border-color:#3b4556}.database{display:grid;grid-template-columns:210px 1fr;gap:14px}.filters{height:max-content;position:sticky;top:86px;background:#0d1118;border:1px solid var(--line);border-radius:9px;padding:9px}.filter{width:100%;border:0;background:none;color:#939eae;text-align:left;padding:9px;border-radius:6px;cursor:pointer}.filter:hover,.filter.active{background:#171d27;color:#fff}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.detail{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:20px}.detail.open{display:flex}.detailbox{max-width:760px;width:100%;max-height:85vh;overflow:auto;background:#0e1219;border:1px solid var(--line);border-radius:12px;padding:22px}.detailtop{display:flex;justify-content:space-between;gap:10px}.close{border:0;background:#191f29;color:#fff;border-radius:7px;padding:7px 10px;cursor:pointer}
-.code{display:flex;justify-content:space-between;align-items:center;gap:10px}.copy{border:1px solid #364152;background:#181f2a;color:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow:auto}.column{background:#0b0f15;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:210px}.column h3{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#aeb6c3;margin:2px 4px 12px}.task{background:#151b25;border:1px solid #252e3c;border-radius:7px;padding:12px;margin-bottom:8px}.task small{display:block;color:#737e8f;margin-top:5px}.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.stat{background:#0f141c;border:1px solid var(--line);border-radius:9px;padding:16px}.stat strong{display:block;font-size:26px}.stat span{color:var(--muted);font-size:12px}.resource{cursor:pointer}.empty{padding:30px;text-align:center;color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 6vw;color:#657082;font-size:12px}
+:root{
+  --bg:#07090d;
+  --panel:#0e1219;
+  --panel2:#121822;
+  --line:#222a36;
+  --text:#f5f7fa;
+  --muted:#8d98a8;
+  --red:#d71920;
+  --red2:#ff4349;
+  --common:#d9dee7;
+  --rare:#5da9ff;
+  --legendary:#ffd54a;
+  --exotic:#ffffff;
+  --mythical:#b56cff;
+  --unobtainable:#777;
+}
 
-/* Trello-style card grid for Categories / Skill Trees / Villages / Dōjutsu / etc. */
-.trello-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.trello-card{position:relative;background:#111622;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column;height:180px}
-.trello-card:hover{transform:translateY(-3px);border-color:#3b4556;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.trello-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:.2s}
-.trello-card:hover .trello-img{opacity:.65}
-.trello-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,.1) 0%,rgba(11,15,22,.92) 85%)}
-.trello-content{position:relative;z-index:2;margin-top:auto;padding:18px;display:flex;justify-content:space-between;align-items:flex-end}
-.trello-content h3{margin:0;font-size:20px;font-weight:700;color:#fff}
-.trello-count{font-size:12px;font-weight:700;color:var(--muted);background:rgba(15,20,28,.8);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+*{box-sizing:border-box}
 
-@media(max-width:950px){.sidebar{width:72px;padding:18px 8px}.logo{font-size:0;text-align:center}.logo:after{content:'K';font-size:26px;color:var(--red2);font-weight:900}.navlabel{display:none}.nav button{font-size:0;text-align:center}.nav button:before{content:'•';font-size:18px}.main{margin-left:72px;width:calc(100% - 72px)}.database{grid-template-columns:1fr}.filters{position:static}.board{grid-template-columns:repeat(5,240px)}}
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 75% -10%,rgba(215,25,32,.16),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font:14px Inter,Segoe UI,Arial,sans-serif;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  width:250px;
+  padding:22px 14px;
+  background:rgba(8,10,15,.96);
+  border-right:1px solid var(--line);
+  z-index:20;
+  overflow:auto;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:5px;
+  padding:5px 10px 24px;
+}
+
+.logo span{
+  color:var(--red2);
+}
+
+.navlabel{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#596271;
+  font-weight:800;
+  margin:18px 10px 7px;
+}
+
+.nav button{
+  width:100%;
+  padding:10px 12px;
+  border:0;
+  background:none;
+  color:#919aaa;
+  border-radius:7px;
+  text-align:left;
+  cursor:pointer;
+}
+
+.nav button:hover,
+.nav button.active{
+  background:#151b25;
+  color:#fff;
+}
+
+.nav button.active{
+  box-shadow:inset 3px 0 var(--red);
+}
+
+.main{
+  margin-left:250px;
+  width:calc(100% - 250px);
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+  position:sticky;
+  top:0;
+  height:70px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 28px;
+  background:rgba(7,9,13,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  z-index:15;
+}
+
+.search{
+  flex:1;
+  max-width:760px;
+  padding:12px 14px;
+  background:#10141c;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:#fff;
+  outline:none;
+}
+
+.search:focus{
+  border-color:#4a5568;
+}
+
+.toplink{
+  font-size:13px;
+  color:#a8b1bf;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:11px 16px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#121720;
+  color:#fff;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.btn:hover{
+  border-color:#465264;
+  transform:translateY(-1px);
+}
+
+.btn.red{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.btn.red:hover{
+  background:var(--red2);
+  border-color:var(--red2);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  padding:90px 6vw 72px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(
+    135deg,
+    rgba(215,25,32,.08),
+    transparent 55%
+  );
+}
+
+.eyebrow{
+  color:var(--red2);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:900;
+}
+
+.hero h1{
+  font-size:clamp(58px,9vw,118px);
+  line-height:.84;
+  letter-spacing:-6px;
+  margin:14px 0;
+}
+
+.hero h1 span{
+  color:var(--red2);
+}
+
+.hero p{
+  max-width:740px;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+  padding:44px 6vw;
+}
+
+.sectionhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:16px;
+  margin-bottom:20px;
+}
+
+.sectionhead h2{
+  margin:0;
+  font-size:28px;
+}
+
+.sectionhead p{
+  margin:6px 0 0;
+  color:var(--muted);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:
+    linear-gradient(180deg,#121823,#0e131b);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:18px;
+  transition:.16s;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  border-color:#3b4556;
+}
+
+.card h3{
+  margin:0 0 8px;
+  color:#f5f5f5;
+}
+
+.card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+.badge{
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:5px;
+  background:#252d39;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.Common{color:var(--common)}
+.Rare{color:var(--rare)}
+.Legendary{color:var(--legendary)}
+.Exotic{color:var(--exotic)}
+.Mythical{color:var(--mythical)}
+.Unobtainable{color:var(--unobtainable)}
+
+.rarity-name.Common{color:#f5f5f5}
+.rarity-name.Rare{color:#5fa8ff}
+.rarity-name.Legendary{color:#ffd84d}
+.rarity-name.Exotic{color:#f5f5f5}
+.rarity-name.Mythical{color:#c77dff}
+.rarity-name.Unobtainable{color:#888}
+
+/* =========================
+   DATABASE
+========================= */
+
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.tab{
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#11161f;
+  color:#9ba5b5;
+  cursor:pointer;
+}
+
+.tab:hover,
+.tab.active{
+  background:#1a202b;
+  color:#fff;
+  border-color:#3b4556;
+}
+
+.database{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  gap:14px;
+}
+
+.filters{
+  height:max-content;
+  position:sticky;
+  top:86px;
+  background:#0d1118;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px;
+}
+
+.filter{
+  width:100%;
+  border:0;
+  background:none;
+  color:#939eae;
+  text-align:left;
+  padding:9px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.filter:hover,
+.filter.active{
+  background:#171d27;
+  color:#fff;
+}
+
+.results{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(230px,1fr));
+  gap:12px;
+}
+
+.empty{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* =========================
+   TRELLO VISUAL CARDS
+========================= */
+
+.trello-grid{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+
+.trello-card{
+  position:relative;
+  background:#111622;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.18s;
+  display:flex;
+  flex-direction:column;
+  height:180px;
+}
+
+.trello-card:hover{
+  transform:translateY(-3px);
+  border-color:#3b4556;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+
+.trello-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.45;
+  transition:.2s;
+}
+
+.trello-card:hover .trello-img{
+  opacity:.65;
+}
+
+.trello-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11,15,22,.1) 0%,
+      rgba(11,15,22,.92) 85%
+    );
+}
+
+.trello-content{
+  position:relative;
+  z-index:2;
+  margin-top:auto;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+
+.trello-content h3{
+  margin:0;
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+}
+
+.trello-count{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  background:rgba(15,20,28,.8);
+  padding:4px 8px;
+  border-radius:6px;
+  border:1px solid var(--line);
+}
+
+/* =========================
+   DETAIL MODAL
+========================= */
+
+.detail{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.76);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(6px);
+}
+
+.detail.open{
+  display:flex;
+}
+
+.detailbox{
+  max-width:820px;
+  width:100%;
+  max-height:90vh;
+  overflow:auto;
+  background:#0e1219;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.65);
+}
+
+.detailtop{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.close{
+  border:0;
+  background:#191f29;
+  color:#fff;
+  border-radius:7px;
+  padding:7px 10px;
+  cursor:pointer;
+}
+
+/* =========================
+   VIDEO PLAYER
+========================= */
+
+.video-section{
+  margin-top:20px;
+}
+
+.video-title{
+  color:#fff;
+  font-weight:800;
+  font-size:13px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.gyazo-player{
+  width:100%;
+  max-height:520px;
+  display:block;
+  background:#05070a;
+  border:1px solid #2b3442;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.gyazo-player::-webkit-media-controls-panel{
+  background:rgba(10,12,16,.9);
+}
+
+.video-fallback{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.video-status{
+  margin-top:9px;
+  color:#737e8f;
+  font-size:11px;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.statgrid{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;
+}
+
+.stat{
+  background:#0f141c;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:16px;
+}
+
+.stat strong{
+  display:block;
+  font-size:26px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* =========================
+   CODES
+========================= */
+
+.code{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.copy{
+  border:1px solid #364152;
+  background:#181f2a;
+  color:#fff;
+  border-radius:6px;
+  padding:7px 10px;
+  cursor:pointer;
+}
+
+.copy:hover{
+  background:#222a37;
+}
+
+/* =========================
+   TRELLO DEVELOPMENT
+========================= */
+
+.board{
+  display:grid;
+  grid-template-columns:
+    repeat(5,minmax(220px,1fr));
+  gap:12px;
+  overflow:auto;
+}
+
+.column{
+  background:#0b0f15;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  min-height:210px;
+}
+
+.column h3{
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#aeb6c3;
+  margin:2px 4px 12px;
+}
+
+.task{
+  background:#151b25;
+  border:1px solid #252e3c;
+  border-radius:7px;
+  padding:12px;
+  margin-bottom:8px;
+}
+
+.task small{
+  display:block;
+  color:#737e8f;
+  margin-top:5px;
+}
+
+.resource{
+  cursor:pointer;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 6vw;
+  color:#657082;
+  font-size:12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:950px){
+
+  .sidebar{
+    width:72px;
+    padding:18px 8px;
+  }
+
+  .logo{
+    font-size:0;
+    text-align:center;
+  }
+
+  .logo:after{
+    content:'K';
+    font-size:26px;
+    color:var(--red2);
+    font-weight:900;
+  }
+
+  .navlabel{
+    display:none;
+  }
+
+  .nav button{
+    font-size:0;
+    text-align:center;
+  }
+
+  .nav button:before{
+    content:'•';
+    font-size:18px;
+  }
+
+  .main{
+    margin-left:72px;
+    width:calc(100% - 72px);
+  }
+
+  .database{
+    grid-template-columns:1fr;
+  }
+
+  .filters{
+    position:static;
+  }
+
+  .board{
+    grid-template-columns:repeat(5,240px);
+  }
+
+  .topbar{
+    padding:0 14px;
+  }
+
+  .toplink{
+    display:none;
+  }
+}
+
+@media(max-width:600px){
+
+  .hero{
+    padding:60px 6vw 50px;
+  }
+
+  .hero h1{
+    letter-spacing:-3px;
+  }
+
+  section{
+    padding:32px 5vw;
+  }
+
+  .detail{
+    padding:10px;
+  }
+
+  .detailbox{
+    max-height:94vh;
+    padding:16px;
+  }
+
+  .gyazo-player{
+    max-height:360px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="layout">
-<aside class="sidebar"><div class="logo"><span>K</span>ARMA</div><nav class="nav">
-<div class="navlabel">MAIN</div>
-<button class="active" onclick="go('home',this)">Home</button><button onclick="go('updates',this)">Updates</button><button onclick="go('codes',this)">Codes</button><button onclick="go('database',this)">Database</button><button onclick="go('development',this)">Development</button>
-<div class="navlabel">COMMUNITY</div><button onclick="openLink(DISCORD)">Discord</button><button onclick="go('rules',this)">Rules</button><button onclick="openLink(STAFF)">Staff Apps</button>
-</nav></aside>
-<main class="main">
-<header class="topbar"><input class="search" id="search" placeholder="Search the entire KARMA database..." oninput="globalSearch(this.value)"><a class="toplink" href="https://discord.gg/WYE3rpg6GH" target="_blank">Discord</a><a class="btn red" href="https://www.roblox.com/games/129985947211110/KARMA" target="_blank">Play Now</a></header>
 
-<section class="hero" id="home"><div class="eyebrow">KARMA // OFFICIAL GAME DATABASE</div><h1>ENTER THE<br><span>WORLD OF KARMA.</span></h1><p>Search clans, dōjutsu, jutsu, weapons, accessories, talents, items, bosses, codes and development information from one central KARMA hub.</p><div class="actions"><a class="btn red" href="https://www.roblox.com/games/129985947211110/KARMA" target="_blank">PLAY NOW</a><a class="btn" href="https://discord.gg/WYE3rpg6GH" target="_blank">JOIN DISCORD</a></div></section>
+<!-- =========================
+     SIDEBAR
+========================= -->
 
-<section><div class="sectionhead"><div><h2>Game Overview</h2><p>The website is the public wiki, database and development board.</p></div></div><div class="statgrid"><div class="stat"><strong>47+</strong><span>Clans documented</span></div><div class="stat"><strong>38</strong><span>Dōjutsu / eyes</span></div><div class="stat"><strong>100+</strong><span>Jutsu entries</span></div><div class="stat"><strong>55+</strong><span>Weapons</span></div><div class="stat"><strong>150+</strong><span>Accessories</span></div><div class="stat"><strong>39</strong><span>Talents</span></div></div></section>
+<aside class="sidebar">
 
-<section id="updates"><div class="sectionhead"><div><h2>Updates</h2><p>Latest development and patch information.</p></div><a class="btn" href="https://docs.google.com/document/d/1lHEvhHCF6Jtkwa0C-iBIm37vnf5bachsSxYgMGtJpYA/edit" target="_blank">Open Update Log</a></div><div class="grid"><div class="card"><span class="badge">LIVE</span><h3>KARMA Development</h3><p>Use the official update log as the source for releases, dev logs, fixes and changes.</p></div><div class="card"><span class="badge">WEBSITE</span><h3>Database Expansion</h3><p>Clans, eyes, elemental jutsu, weapons, accessories, talents, items and more live here.</p></div></div></section>
-
-<section id="codes"><div class="sectionhead"><div><h2>Codes</h2><p>All current codes from the supplied game code.</p></div></div><div class="grid" id="codesGrid"></div></section>
-
-<section id="database">
-<div class="sectionhead"><div><h2>Game Database</h2><p id="count"></p></div></div>
-<div class="tabs" id="dbTabs"></div>
-
-<div id="trelloVisualContainer" style="margin-bottom:20px; display:none;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px" id="visualContainerTitle">Categories</div>
-    <div class="trello-grid" id="trelloVisualGrid"></div>
-</div>
-
-<div class="database" id="databaseLayout">
-  <div class="filters" id="filters"></div>
-  <div>
-    <div class="results" id="results"></div>
-    <div class="empty" id="empty" style="display:none">No results found.</div>
+  <div class="logo">
+    <span>K</span>ARMA
   </div>
-</div>
+
+  <nav class="nav">
+
+    <div class="navlabel">MAIN</div>
+
+    <button class="active" onclick="go('home',this)">
+      Home
+    </button>
+
+    <button onclick="go('updates',this)">
+      Updates
+    </button>
+
+    <button onclick="go('codes',this)">
+      Codes
+    </button>
+
+    <button onclick="go('database',this)">
+      Database
+    </button>
+
+    <button onclick="go('development',this)">
+      Development
+    </button>
+
+    <div class="navlabel">COMMUNITY</div>
+
+    <button onclick="openLink(DISCORD)">
+      Discord
+    </button>
+
+    <button onclick="go('rules',this)">
+      Rules
+    </button>
+
+    <button onclick="openLink(STAFF)">
+      Staff Apps
+    </button>
+
+  </nav>
+</aside>
+
+
+<main class="main">
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
+<header class="topbar">
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search the entire KARMA database..."
+    oninput="globalSearch(this.value)"
+  >
+
+  <a
+    class="toplink"
+    href="https://discord.gg/WYE3rpg6GH"
+    target="_blank"
+  >
+    Discord
+  </a>
+
+  <a
+    class="btn red"
+    href="https://www.roblox.com/games/129985947211110/KARMA"
+    target="_blank"
+  >
+    Play Now
+  </a>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+  <div class="eyebrow">
+    KARMA // OFFICIAL GAME DATABASE
+  </div>
+
+  <h1>
+    ENTER THE<br>
+    <span>WORLD OF KARMA.</span>
+  </h1>
+
+  <p>
+    Search clans, dōjutsu, jutsu, weapons, accessories,
+    talents, items, bosses, codes and development
+    information from one central KARMA hub.
+  </p>
+
+  <div class="actions">
+
+    <a
+      class="btn red"
+      href="https://www.roblox.com/games/129985947211110/KARMA"
+      target="_blank"
+    >
+      PLAY NOW
+    </a>
+
+    <a
+      class="btn"
+      href="https://discord.gg/WYE3rpg6GH"
+      target="_blank"
+    >
+      JOIN DISCORD
+    </a>
+
+  </div>
+
 </section>
 
-<section id="development"><div class="sectionhead"><div><h2>Development Board</h2><p>Trello-style public roadmap for KARMA.</p></div></div><div class="board"><div class="column"><h3>Backlog</h3><div class="task">New Content<small>Content</small></div><div class="task">Additional Clan Variants<small>Clans</small></div><div class="task">New Equipment<small>Items</small></div></div><div class="column"><h3>Planned</h3><div class="task">Complete Ability Catalog<small>Abilities</small></div><div class="task">Dōjutsu Progression Updates<small>Eyes</small></div><div class="task">World Expansion<small>World</small></div></div><div class="column"><h3>In Progress</h3><div class="task">Database Website<small>Website</small></div><div class="task">Combat Improvements<small>Combat</small></div><div class="task">UI Improvements<small>UI</small></div></div><div class="column"><h3>Testing</h3><div class="task">Jutsu Updates<small>Jutsu</small></div><div class="task">Progression Testing<small>Progression</small></div></div><div class="column"><h3>Completed</h3><div class="task">Catalog Documentation<small>Documentation</small></div><div class="task">Code Tracking<small>Community</small></div></div></div></section>
 
-<section id="rules"><div class="sectionhead"><div><h2>Rules & Resources</h2><p>Official documents and community resources.</p></div></div><div class="grid"><a class="card resource" href="https://docs.google.com/document/d/1nZGFNrYjZIqSnVUQnzUZE6Q1uM2DAyMgdP3cs_MX6II/edit?usp=sharing" target="_blank"><h3>In-Game & Discord Rules</h3><p>Official rules document.</p></a><a class="card resource" href="https://docs.google.com/document/d/1JNNpE99Nesq6tNfp3yZO5pp4P6l-K-7t3-poS0A363I/edit" target="_blank"><h3>Karma Spec List</h3><p>Technical and gameplay specifications.</p></a><a class="card resource" href="https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit" target="_blank"><h3>Staff Applications</h3><p>Apply for staff.</p></a><a class="card resource" href="https://discord.gg/WYE3rpg6GH" target="_blank"><h3>Discord</h3><p>Join the Karma community.</p></a></div></section>
-<footer>KARMA — Official Game Database & Community Hub</footer>
-</main></div>
+<!-- =========================
+     OVERVIEW
+========================= -->
 
-<div class="detail" id="detail"><div class="detailbox"><div class="detailtop"><div id="detailTitle"></div><button class="close" onclick="closeDetail()">Close</button></div><div id="detailBody" style="margin-top:15px"></div></div></div>
+<section>
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Game Overview</h2>
+
+      <p>
+        The website is the public wiki, database and development board.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="statgrid">
+
+    <div class="stat">
+      <strong>47+</strong>
+      <span>Clans documented</span>
+    </div>
+
+    <div class="stat">
+      <strong>38</strong>
+      <span>Dōjutsu / eyes</span>
+    </div>
+
+    <div class="stat">
+      <strong>100+</strong>
+      <span>Jutsu entries</span>
+    </div>
+
+    <div class="stat">
+      <strong>55+</strong>
+      <span>Weapons</span>
+    </div>
+
+    <div class="stat">
+      <strong>150+</strong>
+      <span>Accessories</span>
+    </div>
+
+    <div class="stat">
+      <strong>39</strong>
+      <span>Talents</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     UPDATES
+========================= -->
+
+<section id="updates">
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Updates</h2>
+
+      <p>
+        Latest development and patch information.
+      </p>
+    </div>
+
+    <a
+      class="btn"
+      href="https://docs.google.com/document/d/1lHEvhHCF6Jtkwa0C-iBIm37vnf5bachsSxYgMGtJpYA/edit"
+      target="_blank"
+    >
+      Open Update Log
+    </a>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <span class="badge">
+        LIVE
+      </span>
+
+      <h3>KARMA Development</h3>
+
+      <p>
+        Use the official update log as the source for releases,
+        dev logs, fixes and changes.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <span class="badge">
+        WEBSITE
+      </span>
+
+      <h3>Database Expansion</h3>
+
+      <p>
+        Clans, eyes, elemental jutsu, weapons, accessories,
+        talents, items and more live here.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CODES
+========================= -->
+
+<section id="codes">
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Codes</h2>
+
+      <p>
+        All supplied KARMA codes.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="grid" id="codesGrid"></div>
+
+</section>
+
+
+<!-- =========================
+     DATABASE
+========================= -->
+
+<section id="database">
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Game Database</h2>
+
+      <p id="count"></p>
+    </div>
+
+  </div>
+
+  <div class="tabs" id="dbTabs"></div>
+
+
+  <div
+    id="trelloVisualContainer"
+    style="margin-bottom:20px;display:none;"
+  >
+
+    <div
+      style="
+        font-size:12px;
+        font-weight:800;
+        letter-spacing:1.5px;
+        color:var(--muted);
+        text-transform:uppercase;
+        margin-bottom:12px
+      "
+      id="visualContainerTitle"
+    >
+      Categories
+    </div>
+
+    <div
+      class="trello-grid"
+      id="trelloVisualGrid"
+    ></div>
+
+  </div>
+
+
+  <div
+    class="database"
+    id="databaseLayout"
+  >
+
+    <div
+      class="filters"
+      id="filters"
+    ></div>
+
+    <div>
+
+      <div
+        class="results"
+        id="results"
+      ></div>
+
+      <div
+        class="empty"
+        id="empty"
+        style="display:none"
+      >
+        No results found.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     DEVELOPMENT
+========================= -->
+
+<section id="development">
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Development Board</h2>
+
+      <p>
+        Trello-style public roadmap for KARMA.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="board">
+
+    <div class="column">
+
+      <h3>Backlog</h3>
+
+      <div class="task">
+        New Content
+        <small>Content</small>
+      </div>
+
+      <div class="task">
+        Additional Clan Variants
+        <small>Clans</small>
+      </div>
+
+      <div class="task">
+        New Equipment
+        <small>Items</small>
+      </div>
+
+    </div>
+
+
+    <div class="column">
+
+      <h3>Planned</h3>
+
+      <div class="task">
+        Complete Ability Catalog
+        <small>Abilities</small>
+      </div>
+
+      <div class="task">
+        Dōjutsu Progression Updates
+        <small>Eyes</small>
+      </div>
+
+      <div class="task">
+        World Expansion
+        <small>World</small>
+      </div>
+
+    </div>
+
+
+    <div class="column">
+
+      <h3>In Progress</h3>
+
+      <div class="task">
+        Database Website
+        <small>Website</small>
+      </div>
+
+      <div class="task">
+        Combat Improvements
+        <small>Combat</small>
+      </div>
+
+      <div class="task">
+        UI Improvements
+        <small>UI</small>
+      </div>
+
+    </div>
+
+
+    <div class="column">
+
+      <h3>Testing</h3>
+
+      <div class="task">
+        Jutsu Updates
+        <small>Jutsu</small>
+      </div>
+
+      <div class="task">
+        Progression Testing
+        <small>Progression</small>
+      </div>
+
+    </div>
+
+
+    <div class="column">
+
+      <h3>Completed</h3>
+
+      <div class="task">
+        Catalog Documentation
+        <small>Documentation</small>
+      </div>
+
+      <div class="task">
+        Code Tracking
+        <small>Community</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     RULES
+========================= -->
+
+<section id="rules">
+
+  <div class="sectionhead">
+
+    <div>
+      <h2>Rules & Resources</h2>
+
+      <p>
+        Official documents and community resources.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <a
+      class="card resource"
+      href="https://docs.google.com/document/d/1nZGFNrjYZIqSnVUQnzUZE6Q1uM2DAyMgdP3cs_MX6II/edit?usp=sharing"
+      target="_blank"
+    >
+      <h3>In-Game & Discord Rules</h3>
+      <p>Official rules document.</p>
+    </a>
+
+
+    <a
+      class="card resource"
+      href="https://docs.google.com/document/d/1JNNpE99Nesq6tNfp3yZO5pp4P6l-K-7t3-poS0A363I/edit"
+      target="_blank"
+    >
+      <h3>Karma Spec List</h3>
+      <p>Technical and gameplay specifications.</p>
+    </a>
+
+
+    <a
+      class="card resource"
+      href="https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit"
+      target="_blank"
+    >
+      <h3>Staff Applications</h3>
+      <p>Apply for staff.</p>
+    </a>
+
+
+    <a
+      class="card resource"
+      href="https://discord.gg/WYE3rpg6GH"
+      target="_blank"
+    >
+      <h3>Discord</h3>
+      <p>Join the KARMA community.</p>
+    </a>
+
+  </div>
+
+</section>
+
+
+<footer>
+  KARMA — Official Game Database & Community Hub
+</footer>
+
+</main>
+</div>
+
+
+<!-- =========================
+     DETAIL MODAL
+========================= -->
+
+<div
+  class="detail"
+  id="detail"
+  onclick="closeDetailOutside(event)"
+>
+
+  <div
+    class="detailbox"
+    onclick="event.stopPropagation()"
+  >
+
+    <div class="detailtop">
+
+      <div id="detailTitle"></div>
+
+      <button
+        class="close"
+        onclick="closeDetail()"
+      >
+        Close
+      </button>
+
+    </div>
+
+    <div
+      id="detailBody"
+      style="margin-top:15px"
+    ></div>
+
+  </div>
+
+</div>
+
 
 <script>
-const DISCORD='https://discord.gg/WYE3rpg6GH';
-const STAFF='https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit';
-function openLink(x){window.open(x,'_blank')}
 
-const codes=[
-['KarmaRelease','Clan Reroll'],['NewCode','Clan Reroll'],['ELE67','Element 1 Reroll'],['ELE68','Element 2 Reroll'],['JuggFiles','+5 Skill Points'],['KarmaUpdate0','Mythical Loot Scroll'],['Release','Mythical Weapon Scroll']
+/* =========================================================
+   LINKS
+========================================================= */
+
+const DISCORD =
+  'https://discord.gg/WYE3rpg6GH';
+
+const STAFF =
+  'https://docs.google.com/forms/d/1aC6MUCBEYS5soEWxea_MkJycTtAUx8NAlhuQhxhmbH0/edit';
+
+
+function openLink(url){
+  window.open(url,'_blank');
+}
+
+
+/* =========================================================
+   CODES
+========================================================= */
+
+const codes = [
+
+  ['KarmaRelease','Clan Reroll'],
+  ['NewCode','Clan Reroll'],
+  ['ELE67','Element 1 Reroll'],
+  ['ELE68','Element 2 Reroll'],
+  ['JuggFiles','+5 Skill Points'],
+  ['KarmaUpdate0','Mythical Loot Scroll'],
+  ['Release','Mythical Weapon Scroll'],
+  ['Sorryfordelay1','Clan Reroll'],
+  ['Sorryfordelay2','Clan Reroll'],
+  ['AsianIsaiah','30-minute Exp Boost']
+
 ];
+
+
+/* =========================================================
+   CLANS
+========================================================= */
 
 const clans=[
-['Lee','Common','Leaf',['Speed Blitz (R5)','Right Left Goodnight (R8)','Bullet Barrage (R12)','Drunk Fists (R12)','Fighters Wraps (R12)']],
-['Sarutobi','Common','Leaf',['Staff (R5)','Burning Ash (R5)','Flamethrower (R5)','Hidden Ash (R8)','Staff Thrust (R8)','Monkey Sweep (R16)','Staff Barrage (R20)']],
-['Senju','Rare','Leaf',['Thrusting Wood (R5)','Wood Clone (R7)','Tree Binding (R10)','Wood Prison (R14)','Wood Release (R20)']],
-['Akimichi','Rare','Leaf',['Barrage (R5)','Butterfly Wings (R8)','Spiky Human Boulder (R12)','Double Arm Slam! (R14)','Heavy Body Slam (R22)']],
-['Uchiha','Legendary','Leaf',['Copy (R5)','Uchiha Sword (R1)','Lions Barrage (R5)','Kunai Assault (R8)','Sharingan Genjutsu (R12)','Focus On Me (R12)'], 'Sharingan'],
-['Hyuga','Legendary','Leaf',['Gentle Fist (R5)','Byakugan Upgrade 1 (R8)','Byakugan Upgrade 2 (R8)','Rotation (R10)','Vacuum Palm (R10)','64 Palms (R12)'], 'Byakugan'],
-['Nara','Legendary','Leaf',['Shadow Possession (R3)','Shadow Paralysis (R8)','Shadow Encase (R14)']],
-['Oribe','Common','Sand',['Scorch Orbs (R5)','Scorch Orb Barrage (R8)','Scorch Homing Orb (R12)','Aerial Shots (R16)']],
-['Kazesuna','Rare','Sand',['Sand Explosion (R5)','Rising Dunes (R5)','Sand Coffin (R7)','Sand Armor (R10)','Sand Spikes (R12)','Sandy Surge (R14)','Sand Trap (R16)']],
-['Iburi','Rare','Sand',['Steam Body (R5)','Steam Geiser (R8)','Steam Release (R12)','Geiser Barrage (R7)']],
-['Namikaze','Legendary','Sand',['Raijin Kunai (R5)','Raijin Strikes (R8)','Rasengan (R8)','Raijin Kunai Throw (R12)']],
-['Houki','Legendary','Sand',['Triple Tornados (R8)','Wind Fan (R5)','Devastating Winds (R12)']],
-['Shirogane','Legendary','Sand',['Puppet Style (R2)','Puppet Strike (R4)','Puppet React (R8)','Puppet Chaos (R15)']],
-['Suzumura','Common','Mist',['Bubble Burst (R5)','Bubble Swamp (R6)','Bubble Field (R8)','Bubble Assault (R8)','Sealed Bubble (R14)']],
-['Karatachi','Common','Mist',['Lava Bullets (R5)','Lava Ground Burst (R8)','Lava Breath (R10)','Lava Fists (R14)','Lava Floor (R25)']],
-['Yuki','Rare','Mist',['Demonic Ice Mirrors (R8)','Ice Eruption (R12)','Slamming Ice Hammer (R16)','Piercing Ice (R5)']],
-['Hozuki','Rare','Mist',['Hydrification (R5)','Water Gun (R8)','Water Rifle (R12)','Water Machine Gun (R16)','Lurking Dive (R20)']],
-['Hoshigaki','Legendary','Mist',['Dive (R5)','Shark Blast (R8)','Water Pool (R10)','Hydro Thrust (R10)','Water Wave (R12)','Seeking Sharks (R16)','Thousand Eating Sharks (R20)']],
-['Kamizuru','Common','Stone',['Bee Release (R5)','Bees Barrage (R8)','Hive (R12)','Homing Hive (R16)','Bee Torment (R20)']],
-['Miyajima','Common','Stone',['Crystal Blade (R5)','Crystal Prison (R8)','Crystal Release (R12)','Crystal Armor (R16)']],
-['Akafura','Rare','Stone',['Explosive Palm (R7)','Triple Explosions (R7)','Explosive Repulsion (R8)','Explosive Clone (R10)','Repulsive Kick (R16)','Double Exploding Palms (R10)']],
-['Kaguya','Rare','Stone',['Bone Guard (R5)','Bone Shrapnel (R8)','Bone Sword (R8)','Piercing Bone (R12)','Bone Field (R14)','Bracken Dance (R22)']],
-['Inuzuka','Rare','Stone',['Strong Smell (R3)','Raging Leap (R8)','Slashing Combo (R12)','Fang Over Fang (R16)']],
-['Izuno','Rare','Stone',['Disfigure (R2)','Pierce (R8)','Rampage (R16)','Cat Cloak (R20)']],
-['Mu','Legendary','Stone',['Particle Insertion (R5)','Particle Pulse (R10)','Atomic Prison (R8)','Prison Intrapment (R16)']],
-['Uzumaki','Legendary','Stone',['Chain Seal (R5)','Chain Trap (R8)','Chain Pull (R12)','Chain Pierce (R20)','Rasengan (R8)','Vanishing Rasengan (R12)','Rasengan Clone (R16)','Rasenshuriken (R20)']],
-['Aburame','Common','Cloud',['Firefly (R5)','Swarm (R8)','Spider Web (R12)','Parasitic Spider (R8)','Beetle Prison (R12)','Beetle Armor (R16)','Beetles Impact (R20)']],
-['Yotsuki','Rare','Cloud',['Laser Charging Barrage (R5)','Laser Circus (R8)','Laser Volley (R12)']],
-['Hatake','Rare','Cloud',['Triple Lightning Strike (R8)','Amplification (R8)','Volt Pull (R10)','Headhunter (R12)','Striking Impact (R12)']],
-['Rai','Legendary','Cloud',['Ragnarok (R5)','Lightning Stomp (R8)','Lariat (R8)','Lightning Cloak 2 (R12)']],
-['Chinoike','Legendary','Cloud',['Blood Spikes (R5)','Exploding Human Technique (R8)','Ketsuryugan Genjutsu (R12)','Blood Dragons (R18)']],
-['Gojo','Exotic','Special',['Lapse Blue (R2)','Infinite Crush (R8)','Reversed Cursed Technique: Red (R16)'],'SixEyes'],
-['Tengoku','Exotic','Special',['God Sage (R2)','Divine Conqueror (R16)']],
-['Ryuken','Exotic','Special',['Raioken (R1)','Thunderstep (R5)','Raiko (R8)','Voltage Break (R12)','Flash Impact (R16)'],'Ryugan'],
-['Yamakura','Exotic','Special',['Mind Transfer (R5)','Mind Disturbance (R8)','Stop Hitting Yourself (R12)','Mental Link (R12)','Mind Prison (R16)']],
-['Ito','Exotic','Special',['Chakra Thread (R1)','Thread Bind (R5)','Thread Pull (R8)','Thread Trap (R12)','Thousand Thread Formation (R16)']],
-['Kotetsu','Exotic','Special',['Magnetic Pull (R5)','Magnetic Repulsion (R8)','Weapon Orbit (R12)','Polarity Shift (R16)','Magnetic Crush (R20)']],
-['Senko','Exotic','Special',['Celestial Sword (R4)','Light Crush (R8)','Light Kick (R12)','Radiant Kicks (R16)']],
-['Emi','Exotic','Special',['Dissaray (R1)','Time Skew (R24)','Chrono Defiance (R20)','Trickster (R16)']],
-['Starlink','Exotic','Special',['Link (R1)','Improved Link [Passive] (R15)','Star-Enhanced Timer [Passive] (R15)','Linked-Stars [Passive] (R20)','Redirected Healing [Passive] (R20)','Force Staff (R8)','Hand of God (R22)']],
-['Zenin','Exotic','Special',['Sweep (R4)','Overkill (R8)','Zero Point (R15)']],
-['Deva','Exotic','Special',['Deva Shatter (R4)','Deva Tremor (R8)','Outerversal Meteor (R12)']],
-['Otsutsuki','Exotic','Special',['Blood Kunai (R1)','Otsu Room (R30)','Otsu Warp (R12)','Otsu Flight (R4)']],
-['Kurosaki','Exotic','Special',['True Zangetsu (R1)','Getsuga (R5)','Scream (R8)','Cero (R12)']],
-['Nachura','Exotic','Special',['Blood Crest (R5)','Ground Smash (R12)','Blood Slice (R8)']],
-['Kinuta','Exotic','Special',['Disorienting Loop (R5)','Sound Blast (R8)']],
-['Hagane','Exotic','Special',['Impervious Armour (R5)','Black Rod (R8)','Periodic Hailstorm (R12)','Steel Beam (R10)','Steel Bullet (R8)']]
+
+['Lee','Common','Leaf',
+ ['Speed Blitz (R5)',
+  'Right Left Goodnight (R8)',
+  'Bullet Barrage (R12)',
+  'Drunk Fists (R12)',
+  'Fighters Wraps (R12)']],
+
+['Sarutobi','Common','Leaf',
+ ['Staff (R5)',
+  'Burning Ash (R5)',
+  'Flamethrower (R5)',
+  'Hidden Ash (R8)',
+  'Staff Thrust (R8)',
+  'Monkey Sweep (R16)',
+  'Staff Barrage (R20)']],
+
+['Senju','Rare','Leaf',
+ ['Thrusting Wood (R5)',
+  'Wood Clone (R7)',
+  'Tree Binding (R10)',
+  'Wood Prison (R14)',
+  'Wood Release (R20)']],
+
+['Akimichi','Rare','Leaf',
+ ['Barrage (R5)',
+  'Butterfly Wings (R8)',
+  'Spiky Human Boulder (R12)',
+  'Double Arm Slam! (R14)',
+  'Heavy Body Slam (R22)']],
+
+['Uchiha','Legendary','Leaf',
+ ['Copy (R5)',
+  'Uchiha Sword (R1)',
+  'Lions Barrage (R5)',
+  'Kunai Assault (R8)',
+  'Sharingan Genjutsu (R12)',
+  'Focus On Me (R12)'],
+ 'Sharingan'],
+
+['Hyuga','Legendary','Leaf',
+ ['Gentle Fist (R5)',
+  'Byakugan Upgrade 1 (R8)',
+  'Byakugan Upgrade 2 (R8)',
+  'Rotation (R10)',
+  'Vacuum Palm (R10)',
+  '64 Palms (R12)'],
+ 'Byakugan'],
+
+['Nara','Legendary','Leaf',
+ ['Shadow Possession (R3)',
+  'Shadow Paralysis (R8)',
+  'Shadow Encase (R14)']],
+
+['Oribe','Common','Sand',
+ ['Scorch Orbs (R5)',
+  'Scorch Orb Barrage (R8)',
+  'Scorch Homing Orb (R12)',
+  'Aerial Shots (R16)']],
+
+['Kazesuna','Rare','Sand',
+ ['Sand Explosion (R5)',
+  'Rising Dunes (R5)',
+  'Sand Coffin (R7)',
+  'Sand Armor (R10)',
+  'Sand Spikes (R12)',
+  'Sandy Surge (R14)',
+  'Sand Trap (R16)']],
+
+['Iburi','Rare','Sand',
+ ['Steam Body (R5)',
+  'Steam Geiser (R8)',
+  'Steam Release (R12)',
+  'Geiser Barrage (R7)']],
+
+['Namikaze','Legendary','Sand',
+ ['Raijin Kunai (R5)',
+  'Raijin Strikes (R8)',
+  'Rasengan (R8)',
+  'Raijin Kunai Throw (R12)']],
+
+['Houki','Legendary','Sand',
+ ['Triple Tornados (R8)',
+  'Wind Fan (R5)',
+  'Devastating Winds (R12)']],
+
+['Shirogane','Legendary','Sand',
+ ['Puppet Style (R2)',
+  'Puppet Strike (R4)',
+  'Puppet React (R8)',
+  'Puppet Chaos (R15)']],
+
+['Suzumura','Common','Mist',
+ ['Bubble Burst (R5)',
+  'Bubble Swamp (R6)',
+  'Bubble Field (R8)',
+  'Bubble Assault (R8)',
+  'Sealed Bubble (R14)']],
+
+['Karatachi','Common','Mist',
+ ['Lava Bullets (R5)',
+  'Lava Ground Burst (R8)',
+  'Lava Breath (R10)',
+  'Lava Fists (R14)',
+  'Lava Floor (R25)']],
+
+['Yuki','Rare','Mist',
+ ['Demonic Ice Mirrors (R8)',
+  'Ice Eruption (R12)',
+  'Slamming Ice Hammer (R16)',
+  'Piercing Ice (R5)']],
+
+['Hozuki','Rare','Mist',
+ ['Hydrification (R5)',
+  'Water Gun (R8)',
+  'Water Rifle (R12)',
+  'Water Machine Gun (R16)',
+  'Lurking Dive (R20)']],
+
+['Hoshigaki','Legendary','Mist',
+ ['Dive (R5)',
+  'Shark Blast (R8)',
+  'Water Pool (R10)',
+  'Hydro Thrust (R10)',
+  'Water Wave (R12)',
+  'Seeking Sharks (R16)',
+  'Thousand Eating Sharks (R20)']],
+
+['Kamizuru','Common','Stone',
+ ['Bee Release (R5)',
+  'Bees Barrage (R8)',
+  'Hive (R12)',
+  'Homing Hive (R16)',
+  'Bee Torment (R20)']],
+
+['Miyajima','Common','Stone',
+ ['Crystal Blade (R5)',
+  'Crystal Prison (R8)',
+  'Crystal Release (R12)',
+  'Crystal Armor (R16)']],
+
+['Akafura','Rare','Stone',
+ ['Explosive Palm (R7)',
+  'Triple Explosions (R7)',
+  'Explosive Repulsion (R8)',
+  'Explosive Clone (R10)',
+  'Repulsive Kick (R16)',
+  'Double Exploding Palms (R10)']],
+
+['Kaguya','Rare','Stone',
+ ['Bone Guard (R5)',
+  'Bone Shrapnel (R8)',
+  'Bone Sword (R8)',
+  'Piercing Bone (R12)',
+  'Bone Field (R14)',
+  'Bracken Dance (R22)']],
+
+['Inuzuka','Rare','Stone',
+ ['Strong Smell (R3)',
+  'Raging Leap (R8)',
+  'Slashing Combo (R12)',
+  'Fang Over Fang (R16)']],
+
+['Izuno','Rare','Stone',
+ ['Disfigure (R2)',
+  'Pierce (R8)',
+  'Rampage (R16)',
+  'Cat Cloak (R20)']],
+
+['Mu','Legendary','Stone',
+ ['Particle Insertion (R5)',
+  'Particle Pulse (R10)',
+  'Atomic Prison (R8)',
+  'Prison Intrapment (R16)']],
+
+['Uzumaki','Legendary','Stone',
+ ['Chain Seal (R5)',
+  'Chain Trap (R8)',
+  'Chain Pull (R12)',
+  'Chain Pierce (R20)',
+  'Rasengan (R8)',
+  'Vanishing Rasengan (R12)',
+  'Rasengan Clone (R16)',
+  'Rasenshuriken (R20)']],
+
+['Aburame','Common','Cloud',
+ ['Firefly (R5)',
+  'Swarm (R8)',
+  'Spider Web (R12)',
+  'Parasitic Spider (R8)',
+  'Beetle Prison (R12)',
+  'Beetle Armor (R16)',
+  'Beetles Impact (R20)']],
+
+['Yotsuki','Rare','Cloud',
+ ['Laser Charging Barrage (R5)',
+  'Laser Circus (R8)',
+  'Laser Volley (R12)']],
+
+['Hatake','Rare','Cloud',
+ ['Triple Lightning Strike (R8)',
+  'Amplification (R8)',
+  'Volt Pull (R10)',
+  'Headhunter (R12)',
+  'Striking Impact (R12)']],
+
+['Rai','Legendary','Cloud',
+ ['Ragnarok (R5)',
+  'Lightning Stomp (R8)',
+  'Lariat (R8)',
+  'Lightning Cloak 2 (R12)']],
+
+['Chinoike','Legendary','Cloud',
+ ['Blood Spikes (R5)',
+  'Exploding Human Technique (R8)',
+  'Ketsuryugan Genjutsu (R12)',
+  'Blood Dragons (R18)']],
+
+['Gojo','Exotic','Special',
+ ['Lapse Blue (R2)',
+  'Infinite Crush (R8)',
+  'Reversed Cursed Technique: Red (R16)'],
+ 'SixEyes'],
+
+['Tengoku','Exotic','Special',
+ ['God Sage (R2)',
+  'Divine Conqueror (R16)']],
+
+['Ryuken','Exotic','Special',
+ ['Raioken (R1)',
+  'Thunderstep (R5)',
+  'Raiko (R8)',
+  'Voltage Break (R12)',
+  'Flash Impact (R16)'],
+ 'Ryugan'],
+
+['Yamakura','Exotic','Special',
+ ['Mind Transfer (R5)',
+  'Mind Disturbance (R8)',
+  'Stop Hitting Yourself (R12)',
+  'Mental Link (R12)',
+  'Mind Prison (R16)']],
+
+['Ito','Exotic','Special',
+ ['Chakra Thread (R1)',
+  'Thread Bind (R5)',
+  'Thread Pull (R8)',
+  'Thread Trap (R12)',
+  'Thousand Thread Formation (R16)']],
+
+['Kotetsu','Exotic','Special',
+ ['Magnetic Pull (R5)',
+  'Magnetic Repulsion (R8)',
+  'Weapon Orbit (R12)',
+  'Polarity Shift (R16)',
+  'Magnetic Crush (R20)']],
+
+['Senko','Exotic','Special',
+ ['Celestial Sword (R4)',
+  'Light Crush (R8)',
+  'Light Kick (R12)',
+  'Radiant Kicks (R16)']],
+
+['Emi','Exotic','Special',
+ ['Dissaray (R1)',
+  'Time Skew (R24)',
+  'Chrono Defiance (R20)',
+  'Trickster (R16)']],
+
+['Starlink','Exotic','Special',
+ ['Link (R1)',
+  'Improved Link [Passive] (R15)',
+  'Star-Enhanced Timer [Passive] (R15)',
+  'Linked-Stars [Passive] (R20)',
+  'Redirected Healing [Passive] (R20)',
+  'Force Staff (R8)',
+  'Hand of God (R22)']],
+
+['Zenin','Exotic','Special',
+ ['Sweep (R4)',
+  'Overkill (R8)',
+  'Zero Point (R15)']],
+
+['Deva','Exotic','Special',
+ ['Deva Shatter (R4)',
+  'Deva Tremor (R8)',
+  'Outerversal Meteor (R12)']],
+
+['Otsutsuki','Exotic','Special',
+ ['Blood Kunai (R1)',
+  'Otsu Room (R30)',
+  'Otsu Warp (R12)',
+  'Otsu Flight (R4)']],
+
+['Kurosaki','Exotic','Special',
+ ['True Zangetsu (R1)',
+  'Getsuga (R5)',
+  'Scream (R8)',
+  'Cero (R12)']],
+
+['Nachura','Exotic','Special',
+ ['Blood Crest (R5)',
+  'Ground Smash (R12)',
+  'Blood Slice (R8)']],
+
+['Kinuta','Exotic','Special',
+ ['Disorienting Loop (R5)',
+  'Sound Blast (R8)']],
+
+['Hagane','Exotic','Special',
+ ['Impervious Armour (R5)',
+  'Black Rod (R8)',
+  'Periodic Hailstorm (R12)',
+  'Steel Beam (R10)',
+  'Steel Bullet (R8)']]
+
 ];
+
+
+/* =========================================================
+   DŌJUTSU
+========================================================= */
 
 const eyes=[
-['Sharingan','Basic','Uchiha'],['Byakugan','Basic','Hyuga'],['Rinnegan','Basic','Six Paths'],['Tenseigan','Basic','Toneri'],['Jougan','Basic','Otsutsuki'],['Kakugan','Basic','Kaguya'],['SixEyes','Special','Gojo'],['Rikugan','Special','Six Paths Variant'],['Senrigan','Special','All-Seeing Eye'],['Kokugan','Special','Star Eye'],['Ryugan','Special','Ryuken'],['Isshiki','Special','Otsutsuki'],['Chrono','Special','Time Eye'],['Sharinnegan','Special','Sharingan + Rinnegan'],['RinneSharingan','Special','Rinne + Sharingan'],['Ketsuryugan','Special','Chinoike'],['Yonome','Special','Four-Eye'],['OLDRIn','Variant','Old Rinnegan'],['MangekyoTimeErase','Mangekyo','Itachi'],['SasukeMangekyo','Mangekyo','Sasuke'],['MadaraMangekyo','Mangekyo','Madara'],['CrowMangekyo','Mangekyo','Itachi Crow'],['UsuiMangekyo','Mangekyo','Usui'],['ObitoMangekyo','Mangekyo','Obito'],['FugakuMangekyo','Mangekyo','Fugaku'],['ShisuiMangekyo','Mangekyo','Shisui'],['SaradaMangekyo','Mangekyo','Sarada'],['ShinMangekyo','Mangekyo','Shin'],['IzunaMangekyo','Mangekyo','Izuna'],['SasukeEternalMangekyo','EMS','Sasuke'],['MadaraEternalMangekyo','EMS','Madara'],['CrowEternalMangekyo','EMS','Crow'],['ObitoEternalMangekyo','EMS','Obito'],['FugakuEternalMangekyo','EMS','Fugaku'],['ShisuiEternalMangekyo','EMS','Shisui'],['SaradaEternalMangekyo','EMS','Sarada'],['TrxEMS','EMS','Custom'],['SwigEMS','EMS','Custom']
+
+['Sharingan','Basic','Uchiha'],
+['Byakugan','Basic','Hyuga'],
+['Rinnegan','Basic','Six Paths'],
+['Tenseigan','Basic','Toneri'],
+['Jougan','Basic','Otsutsuki'],
+['Kakugan','Basic','Kaguya'],
+['SixEyes','Special','Gojo'],
+['Rikugan','Special','Six Paths Variant'],
+['Senrigan','Special','All-Seeing Eye'],
+['Kokugan','Special','Star Eye'],
+['Ryugan','Special','Ryuken'],
+['Isshiki','Special','Otsutsuki'],
+['Chrono','Special','Time Eye'],
+['Sharinnegan','Special','Sharingan + Rinnegan'],
+['RinneSharingan','Special','Rinne + Sharingan'],
+['Ketsuryugan','Special','Chinoike'],
+['Yonome','Special','Four-Eye'],
+['OLDRIn','Variant','Old Rinnegan'],
+['MangekyoTimeErase','Mangekyo','Itachi'],
+['SasukeMangekyo','Mangekyo','Sasuke'],
+['MadaraMangekyo','Mangekyo','Madara'],
+['CrowMangekyo','Mangekyo','Itachi Crow'],
+['UsuiMangekyo','Mangekyo','Usui'],
+['ObitoMangekyo','Mangekyo','Obito'],
+['FugakuMangekyo','Mangekyo','Fugaku'],
+['ShisuiMangekyo','Mangekyo','Shisui'],
+['SaradaMangekyo','Mangekyo','Sarada'],
+['ShinMangekyo','Mangekyo','Shin'],
+['IzunaMangekyo','Mangekyo','Izuna'],
+['SasukeEternalMangekyo','EMS','Sasuke'],
+['MadaraEternalMangekyo','EMS','Madara'],
+['CrowEternalMangekyo','EMS','Crow'],
+['ObitoEternalMangekyo','EMS','Obito'],
+['FugakuEternalMangekyo','EMS','Fugaku'],
+['ShisuiEternalMangekyo','EMS','Shisui'],
+['SaradaEternalMangekyo','EMS','Sarada'],
+['TrxEMS','EMS','Custom'],
+['SwigEMS','EMS','Custom']
+
 ];
+
+
+/* =========================================================
+   JUTSU
+========================================================= */
 
 const jutsu={
-'Taijutsu':['Leaf Whirlwind','Powerful Impact','Primary Lotus','Dynamic Entry','Ascending Leaf','Dragon Fist','Diablo Kicks','Launch Kick','Rib Breaker','Wolf Fang Fist','Eight Gates','Reverse Lotus'],
-'Kenjutsu':['Air Cutter','Flash Cut','Flashing Strikes','Thrust','Tornado Dance',"Winter's Fury",'Ambush','Soaring Dragon Flash','Quick Draw','Nine-Head Strike'],
-'Fire': [
-    { name: "Fireball", rank: "Rank 1 (1 point)", videoUrl: "" },
-    { name: "Fire Breath", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/8b1dc967b3b3ba0890fcbfcbfd4eb60a" },
-    { name: "Blazing Meteors", rank: "Rank 6 (6 points)", videoUrl: "https://gyazo.com/f977e812b7700651be599e7252ec2cf9" },
-    { name: "Great Fireball", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/2cf0ab547764be9b4a9695e95f93292d" },
-    { name: "Flaming Barrage", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/0dbc3c8d50275bcf468c576db941b893" },
-    { name: "Dragon Rush", rank: "Rank 14 (14 points)", videoUrl: "https://gyazo.com/fe6a770aef45c2f56e5d14983636dfb0" },
-    { name: "Incinerating Breath", rank: "Rank 15 (15 points)", videoUrl: "https://gyazo.com/6639f9be2cdfcc1982ea2c61e4b8a321" },
-    { name: "Fire Dragon Bullet", rank: "Rank 10 (10 points)", videoUrl: "https://gyazo.com/7c921b113b9763ae465637c2302187fb" },
-    { name: "Flaming Eruption", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/4402aa88d024921731ac77516acfcf03" },
-    { name: "Flaming Dome", rank: "Rank 25 (20 points)", videoUrl: "https://gyazo.com/86fcdca7baa27695e216a1b6db1e9085" },
-    { name: "Flaming Dragon Missile", rank: "Rank 14 (14 points)", videoUrl: "https://gyazo.com/d40877771c60170b41da4696b5d5b361" }
+
+'Taijutsu':[
+  'Leaf Whirlwind',
+  'Powerful Impact',
+  'Primary Lotus',
+  'Dynamic Entry',
+  'Ascending Leaf',
+  'Dragon Fist',
+  'Diablo Kicks',
+  'Launch Kick',
+  'Rib Breaker',
+  'Wolf Fang Fist',
+  'Eight Gates',
+  'Reverse Lotus'
 ],
-'Water':['Water Dart','Water Bowl','Water Pillar','Water Shuriken','Water Darts','Water Prison','Hidden Mist','Water Cataclysm','Water Surf','Greater Flood'],
-'Wind':['Wind Blast','Wind Cyclone','Great Breakthrough','Violent Whirlwind','Vacuum Sphere','Vacuum Bullets','Silent Slash','Passing Typhoon','Violent Slam','Exploding Wind','Wind Breaker'],
-'Lightning': [
-    { name: "Lightning Strike", rank: "Rank 1 (1 point)", videoUrl: "" },
-    { name: "Lightning Trap", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/33bc3e06223fcacd845bb966d2c70460" },
-    { name: "Lightning Bolt", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/b08b593b1e9a82dc13cc5e0571063cfd" },
-    { name: "Chidori", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/14ecb095dc26146016635467a99f58ee" },
-    { name: "Chidori Senbon", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/1015a99c0f32e43b7fdcfe4cf9bac759" },
-    { name: "Lightning Discs", rank: "Rank 4 (4 points)", videoUrl: "https://gyazo.com/9bf712cdb9c8f9bf926c4219e9818b43" },
-    { name: "Lightning Fury", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/140099bf868ceb7e747d4e83ce0d45fc" },
-    { name: "Lightning Rage", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/359f6c4518fcf01b4bd89cee6c0cdc45" },
-    { name: "Lightning Balls", rank: "Rank 13 (10 points)", videoUrl: "https://gyazo.com/346f3443e34675173ff249026de72709" },
-    { name: "Lightning Web", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/1a39af425873e15d00a20fa1ce6c993d" },
-    { name: "Chidori Blade", rank: "Rank 19 (16 points)", videoUrl: "https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3" },
-    { name: "Lightning Kick", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3" }
+
+'Kenjutsu':[
+  'Air Cutter',
+  'Flash Cut',
+  'Flashing Strikes',
+  'Thrust',
+  'Tornado Dance',
+  "Winter's Fury",
+  'Ambush',
+  'Soaring Dragon Flash',
+  'Quick Draw',
+  'Nine-Head Strike'
 ],
-'Earth':['Fissure','Earth Impact','Earth Pillar','Earth Spikes','Mud Wall','Rumble','Floating Rocks','Rock Gun','Great Earth Rampart','Earth Gloves','Great Earth Seal','Earth Clap','Seismic Slam'],
-'Medical':['Medical Ninjutsu','Chakra Transfer 1','Medical Ninjutsu 2','Scalpel Slash','Self Heal','Medical Ninjutsu 3','1st Chakra Enhanced Strength','Bone Breaker','Blood Drain','Flower Bomb','Health Sacrifice','2nd Chakra Enhanced Strength','Healing Circle','Ground Shock','Healing Chime','Self Heal 2','Creation Rebirth','3rd Chakra Enhanced Strength']
+
+/* =========================
+   FIRE + GYAZO VIDEOS
+========================= */
+
+'Fire':[
+
+  {
+    name:'Fireball',
+    rank:'Rank 1 (1 point)',
+    videoUrl:''
+  },
+
+  {
+    name:'Fire Breath',
+    rank:'Rank 1 (1 point)',
+    videoUrl:'https://gyazo.com/8b1dc967b3b3ba0890fcbfcbfd4eb60a'
+  },
+
+  {
+    name:'Blazing Meteors',
+    rank:'Rank 6 (6 points)',
+    videoUrl:'https://gyazo.com/f977e812b7700651be599e7252ec2cf9'
+  },
+
+  {
+    name:'Great Fireball',
+    rank:'Rank 8 (8 points)',
+    videoUrl:'https://gyazo.com/2cf0ab547764be9b4a9695e95f93292d'
+  },
+
+  {
+    name:'Flaming Barrage',
+    rank:'Rank 8 (8 points)',
+    videoUrl:'https://gyazo.com/0dbc3c8d50275bcf468c576db941b893'
+  },
+
+  {
+    name:'Dragon Rush',
+    rank:'Rank 14 (14 points)',
+    videoUrl:'https://gyazo.com/fe6a770aef45c2f56e5d14983636dfb0'
+  },
+
+  {
+    name:'Incinerating Breath',
+    rank:'Rank 15 (15 points)',
+    videoUrl:'https://gyazo.com/6639f9be2cdfcc1982ea2c61e4b8a321'
+  },
+
+  {
+    name:'Fire Dragon Bullet',
+    rank:'Rank 10 (10 points)',
+    videoUrl:'https://gyazo.com/7c921b113b9763ae465637c2302187fb'
+  },
+
+  {
+    name:'Flaming Eruption',
+    rank:'Rank 12 (12 points)',
+    videoUrl:'https://gyazo.com/4402aa88d024921731ac77516acfcf03'
+  },
+
+  {
+    name:'Flaming Dome',
+    rank:'Rank 25 (20 points)',
+    videoUrl:'https://gyazo.com/86fcdca7baa27695e216a1b6db1e9085'
+  },
+
+  {
+    name:'Flaming Dragon Missile',
+    rank:'Rank 14 (14 points)',
+    videoUrl:'https://gyazo.com/d40877771c60170b41da4696b5d5b361'
+  }
+
+],
+
+'Water':[
+  'Water Dart',
+  'Water Bowl',
+  'Water Pillar',
+  'Water Shuriken',
+  'Water Darts',
+  'Water Prison',
+  'Hidden Mist',
+  'Water Cataclysm',
+  'Water Surf',
+  'Greater Flood'
+],
+
+'Wind':[
+  'Wind Blast',
+  'Wind Cyclone',
+  'Great Breakthrough',
+  'Violent Whirlwind',
+  'Vacuum Sphere',
+  'Vacuum Bullets',
+  'Silent Slash',
+  'Passing Typhoon',
+  'Violent Slam',
+  'Exploding Wind',
+  'Wind Breaker'
+],
+
+/* =========================
+   LIGHTNING + GYAZO VIDEOS
+========================= */
+
+'Lightning':[
+
+  {
+    name:'Lightning Strike',
+    rank:'Rank 1 (1 point)',
+    videoUrl:''
+  },
+
+  {
+    name:'Lightning Trap',
+    rank:'Rank 1 (1 point)',
+    videoUrl:'https://gyazo.com/33bc3e06223fcacd845bb966d2c70460'
+  },
+
+  {
+    name:'Lightning Bolt',
+    rank:'Rank 1 (1 point)',
+    videoUrl:'https://gyazo.com/b08b593b1e9a82dc13cc5e0571063cfd'
+  },
+
+  {
+    name:'Chidori',
+    rank:'Rank 8 (8 points)',
+    videoUrl:'https://gyazo.com/14ecb095dc26146016635467a99f58ee'
+  },
+
+  {
+    name:'Chidori Senbon',
+    rank:'Rank 12 (12 points)',
+    videoUrl:'https://gyazo.com/1015a99c0f32e43b7fdcfe4cf9bac759'
+  },
+
+  {
+    name:'Lightning Discs',
+    rank:'Rank 4 (4 points)',
+    videoUrl:'https://gyazo.com/9bf712cdb9c8f9bf926c4219e9818b43'
+  },
+
+  {
+    name:'Lightning Fury',
+    rank:'Rank 12 (12 points)',
+    videoUrl:'https://gyazo.com/140099bf868ceb7e747d4e83ce0d45fc'
+  },
+
+  {
+    name:'Lightning Rage',
+    rank:'Rank 12 (12 points)',
+    videoUrl:'https://gyazo.com/359f6c4518fcf01b4bd89cee6c0cdc45'
+  },
+
+  {
+    name:'Lightning Balls',
+    rank:'Rank 13 (10 points)',
+    videoUrl:'https://gyazo.com/346f3443e34675173ff249026de72709'
+  },
+
+  {
+    name:'Lightning Web',
+    rank:'Rank 12 (12 points)',
+    videoUrl:'https://gyazo.com/1a39af425873e15d00a20fa1ce6c993d'
+  },
+
+  {
+    name:'Chidori Blade',
+    rank:'Rank 19 (16 points)',
+    videoUrl:'https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3'
+  },
+
+  {
+    name:'Lightning Kick',
+    rank:'Rank 8 (8 points)',
+    videoUrl:'https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3'
+  }
+
+],
+
+'Earth':[
+  'Fissure',
+  'Earth Impact',
+  'Earth Pillar',
+  'Earth Spikes',
+  'Mud Wall',
+  'Rumble',
+  'Floating Rocks',
+  'Rock Gun',
+  'Great Earth Rampart',
+  'Earth Gloves',
+  'Great Earth Seal',
+  'Earth Clap',
+  'Seismic Slam'
+],
+
+'Medical':[
+  'Medical Ninjutsu',
+  'Chakra Transfer 1',
+  'Medical Ninjutsu 2',
+  'Scalpel Slash',
+  'Self Heal',
+  'Medical Ninjutsu 3',
+  '1st Chakra Enhanced Strength',
+  'Bone Breaker',
+  'Blood Drain',
+  'Flower Bomb',
+  'Health Sacrifice',
+  '2nd Chakra Enhanced Strength',
+  'Healing Circle',
+  'Ground Shock',
+  'Healing Chime',
+  'Self Heal 2',
+  'Creation Rebirth',
+  '3rd Chakra Enhanced Strength'
+]
+
 };
 
-const weapons=['Yamato','Kunai','Black Rod','Training Katana','Katana','Tanto','Crystal Blade','SoulBlade','Senbon Dance','Executioner','Samehada','Bone Sword','Kiba Blades','Odachi','Staff','Ice Sword','Raijin Kunai','Chakra Scalpel','Uchiha Sword','Gunbai','Arctic Spear','Ruby Blade','Wind Fan','Kichi','Cleaver','Scythe','Grass Cutter','Flame Fist','Electric Fists','Kabutowari','Inverted Spear Of Heaven','Soryu Style','Real Yamato','Wooden Katana','Sword Of Nunoboko','Hiramekarei','Claws','Drunk Fists','Bubble Sword','Split Soul Katana','Swordfish','Snake Style2','Nuibari','Puppet Style','Eternal Void','Stormbreaker','Celestial Sword','Sand Trident','Pocketwatch','Crimson Void','Blood Nuibari','True Zangetsu','Fighters Wraps','Trident','Mythril Dagger','Ominous Fang'];
 
-const weaponStats=['Fists','Dagger','Rapier','Hammer','Great Sword','Tower Shield','Sword','Cestus','Wooden Bow','Holy Greatsword','Aether Blade'];
+/* =========================================================
+   WEAPONS
+========================================================= */
 
-const accessories=[
-'Samurai Helmet','Gold Headband','Oily Headband','Cat Ears','Orange Goggles',"Kichi's Wraps",'Bunny Ears','Black Mask','Party Hat','Yellow Hat','Sun Hat','Ski Mask','Rice Farmer Hat','Elf Hat','Amro Mask','Orange Spiral Mask','Marked Mask','Zena Mask','Mask of Madness','Kichi','Tobi Mask','Kakuzu Mask','DemonHorns','Horns','OtsuOrbsHorn','Akatsuki Hat','Kage Hat',
-'HoCloak','KazeCloak','MizuCloak','RaiCloak','TsuchiCloak','RainCloak','KoCloak','KetsukiCloak','Akatsuki Cloak','Reanimation Cloak','Travelers Cloak','Uchiha Cape','Uchiha Cloak','Minato Cloak','Hyuga Cloak','Cat Cloak','Scary Cloak',"Jiraiya's Cloak",'Hokage Cloak','Mizukage Cloak','Raikage Cloak','Kazekage Cloak','Tsuchikage Cloak','Uzukage Cloak',"Gojo's Cloak",'Yin Cloak','White Cloak','Dark Cloak','Light Cloak','BlackCloakV2','OpenRedCloak','OpenBlackCloak','OpenWhiteCloak','EdoRobe','LegRobe','LegRobeShort','KaraRobe','Danzo','Danzo2','CloudFlak','FoundationFlak','FoundationFlakv2','LeafFlak','MistFlak','SandFlak','StoneFlak','AntiErnCloak','KillaBeeFlak','KillaBeeFlakV2','RedCeintureOLD','RedCeinture','SaruArmor','JiraiyaArmor','WarObito','BlackFlak','LegRobeShortUchiha','LegRobeUchihaT','LegRobeUchihaT2','MadaraOtsu','OtsuCloak','OtsuCloakV2','BlackOtsuCloakV2','UzuCloak','NewRootAnbuFlak','MarineCape','ShinobiBlackShirt','ShinobiBlackShirtV2','AnbuShirtWithFlak','NewKonohaFlak','NewSunaFlak','NewMistFlak','NewIwaFlakV1','NewIwaFlakV2','NewIwaFlakV3','NewCloudFlak','Akatsuki Robe','RaikageArmor','SenjuArmorBlack','SenjuArmorRed','SenjuArmorBlue','SenjuArmorGray','SilverArmGuard','SilverArmGuardV2','Diamond Armour','Beetle Armor','Crystal Armor','Samurai Armor','Hashirama Armor','Madara Armor','Tobiramas Armor','Senju Armor','Uchiha Armor','Uchiha Maybe Cloak','Kakuzu Armor','Reanimation Face','JuubitoEquipment','JuubitoChar','Anbu Flak','Flak',
-'Gold Ring','Rose Ring','Black Ring','Chakra Ring','Ring of Vitality','Guild Ring','Broken Gold Ring','Broken Bronze Ring','Broken Silver Ring','Bronze Ring','Silver Ring',
-'Ruby Earrings','Sapphire Necklace','Poisonous Earring','Bronze Necklace','Silver Necklace','Gold Necklace',
-'ElectricPath','ElectricPathV2','AnimalPath','HumanPath','OtsuOrbsBack','1Tails','9Tails','RedSoundBelt','Weighted Gear',
-'MinatoHairKunaiRed','KakashiHairUp','AdultNarutoHair','HashiramaHair','YoungNarutoHair','ShisuiHair','MadaraHair','MinatoHair','MinatoHairKunai','PretaHair','NakaraHair','KetsuHair','ZetsuHair','ObitoHair','NagatoHair','ItachiHair','SasukeAdult','SanjiHair','LuffyHair','LuffyHat','ArgeosHair','coolguysdont2','real_goku_hair','Punk Spikes','PantherHair','WhiteManBun','White Messy Cat Boy Hair','MessyHairstyleAccessory','Karin Uzumaki Hair','Boruto Jougan Hair',
-'ArgeosScroll','ToadSageScroll','SnakeSageScroll','DragonSageScroll','SlugSageScroll','MonkeySageScroll','ShisuiFlak'
+const weapons=[
+'Yamato',
+'Kunai',
+'Black Rod',
+'Training Katana',
+'Katana',
+'Tanto',
+'Crystal Blade',
+'SoulBlade',
+'Senbon Dance',
+'Executioner',
+'Samehada',
+'Bone Sword',
+'Kiba Blades',
+'Odachi',
+'Staff',
+'Ice Sword',
+'Raijin Kunai',
+'Chakra Scalpel',
+'Uchiha Sword',
+'Gunbai',
+'Arctic Spear',
+'Ruby Blade',
+'Wind Fan',
+'Kichi',
+'Cleaver',
+'Scythe',
+'Grass Cutter',
+'Flame Fist',
+'Electric Fists',
+'Kabutowari',
+'Inverted Spear Of Heaven',
+'Soryu Style',
+'Real Yamato',
+'Wooden Katana',
+'Sword Of Nunoboko',
+'Hiramekarei',
+'Claws',
+'Drunk Fists',
+'Bubble Sword',
+'Split Soul Katana',
+'Swordfish',
+'Snake Style2',
+'Nuibari',
+'Puppet Style',
+'Eternal Void',
+'Stormbreaker',
+'Celestial Sword',
+'Sand Trident',
+'Pocketwatch',
+'Crimson Void',
+'Blood Nuibari',
+'True Zangetsu',
+'Fighters Wraps',
+'Trident',
+'Mythril Dagger',
+'Ominous Fang'
 ];
 
-const talents=[['Zeus\' Blessing','Legendary'],['Problematic Spark','Legendary'],['Flames of Revival','Legendary'],['Lightning Wisp','Legendary'],['Wind Wisp','Legendary'],['Earth Wisp','Legendary'],['Water Wisp','Legendary'],['Flame Wisp','Legendary'],['Blades Will','Legendary'],['My Ninja Way','Legendary'],['Inner Focus','Legendary'],['Aerial Supremacy','Legendary'],['Lightning Speed','Rare'],['Hydrophobia','Rare'],['Rapid Cauterization','Rare'],['Storm Caller','Rare'],['Iron Man','Rare'],['Tough Skin','Rare'],['Solid Stone','Rare'],['Fight or Flight','Rare'],['Chakra Vamp','Rare'],['Elusive','Rare'],['Feather Weight','Rare'],['Mitotic Flow','Rare'],['Advanced Pryrokenetics','Rare'],['Quick Flame','Rare'],['Carrying Winds','Rare'],['Mud Manipulation','Rare'],['Fearless','Common'],['Iron Will','Common'],['Trickster','Common'],['Flying Spark','Common'],['Cloaking Winds','Common'],['Shock Control','Common'],['Burly Body','Common'],['Big Body','Common'],['Reanimated','Special'],['Chakra Drain','Special'],['Light Weight','Special']];
 
-const items=['Common Loot Scroll','Uncommon Loot Scroll','Rare Loot Scroll','Legendary Loot Scroll','Exotic Loot Scroll','Beast Loot Scroll','Cosmetic Scroll','Earth Training Scroll','Flame Training Scroll','Lightning Training Scroll','Medical Training Scroll','Water Training Scroll','Wind Training Scroll','Jutsu Scroll','Sage Scroll','Ninpo Scroll','Eyeball Scroll','Shadow Scroll','Scroll Of Multiple Shadow Clones','Earth Scroll','Heaven Scroll','Fire Scroll','Water Scroll','Wind Scroll','Earth Scroll','Lightning Scroll','Medical Scroll','Jutsu Scroll','Mythical Weapon Scroll','Toad Sage Scroll','Snake Sage Scroll','Dragon Sage Scroll','Slug Sage Scroll','Monkey Sage Scroll','Rat Sage Scroll','Cat Sage Scroll','Senju Sage Scroll','10 Ryo','15 Ryo','50 Ryo','Emerald','Diamond','Amethyst','Sapphire','Ruby','Bronze Cup','Silver Cup','Gold Cup','Grand Bronze Cup','Grand Silver Cup','Grand Gold Cup','Minor Healing Potion','Health Potion','Gauntlets','Eight Gates Unlocked','Chakra Fruit','Smoke bombs','Ramen','Bean','Marked Kunai','Sound Door','Akatsuki Door','Spawn Tailed Beast','Chakra Paper','Spoon','Pushups','Wheel of adaptation','Super Boosted'];
-const ingredients=['Ginseng Root','Blood Lotus','Sage Grass','Spirit Moss','Devil\'s Ivy','Ember Flower','Frost Petal','Thunder Leaf','Bamboo Stick','Charcoal Shards','River Stones','Crystal Dust','Sugar Crystals','Honeycomb','Chakra Resin','Moonlit Dew','Stick','Rock','Zipline'];
-const npcs=['Bandit','Manda','Gamabunta'];
-const bosses=['Manda — Sage Boss','Gamabunta — Sage Boss','1 Tailed Beast — Shukaku','2 Tailed Beast — Matatabi','3 Tailed Beast — Isobu','4 Tailed Beast — Son Gokū','5 Tailed Beast — Kokuō','6 Tailed Beast — Saiken','7 Tailed Beast — Chōmei','8 Tailed Beast — Gyūki','9 Tailed Beast — Kurama'];
-const rarityList=['Common','Rare','Legendary','Exotic','Mythical','Unobtainable'];
+const weaponStats=[
+'Fists',
+'Dagger',
+'Rapier',
+'Hammer',
+'Great Sword',
+'Tower Shield',
+'Sword',
+'Cestus',
+'Wooden Bow',
+'Holy Greatsword',
+'Aether Blade'
+];
 
-// High-impact Naruto-themed anime background images for visual navigation tabs
-const animeImages = {
-    // Jutsu Element Banners
-    'Fire': 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=600&auto=format&fit=crop', // Dramatic red/fire anime aesthetic
-    'Lightning': 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=600&auto=format&fit=crop', // Electric energy vibes
-    'Water': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // Deep blue ocean wave / mist
-    'Wind': 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600&auto=format&fit=crop', // Dynamic sky / wind
-    'Earth': 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop', // Rocky terrain
-    'Taijutsu': 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop', // Intense martial action
-    'Kenjutsu': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // Blade master
-    'Medical': 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=600&auto=format&fit=crop', // Healing chakra green glow
 
-    // Village Banners for Clans
-    'Leaf': 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop', // Hidden Leaf forest/urban vibe
-    'Sand': 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop', // Desert dunes
-    'Mist': 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop', // Moody mist
-    'Stone': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop', // Massive stone peaks
-    'Cloud': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // High altitude clouds
-    'Special': 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop'  // Legendary mystic art
+/* =========================================================
+   ACCESSORIES
+========================================================= */
+
+const accessories=[
+'Samurai Helmet',
+'Gold Headband',
+'Oily Headband',
+'Cat Ears',
+'Orange Goggles',
+"Kichi's Wraps",
+'Bunny Ears',
+'Black Mask',
+'Party Hat',
+'Yellow Hat',
+'Sun Hat',
+'Ski Mask',
+'Rice Farmer Hat',
+'Elf Hat',
+'Amro Mask',
+'Orange Spiral Mask',
+'Marked Mask',
+'Zena Mask',
+'Mask of Madness',
+'Kichi',
+'Tobi Mask',
+'Kakuzu Mask',
+'DemonHorns',
+'Horns',
+'OtsuOrbsHorn',
+'Akatsuki Hat',
+'Kage Hat',
+'HoCloak',
+'KazeCloak',
+'MizuCloak',
+'RaiCloak',
+'TsuchiCloak',
+'RainCloak',
+'KoCloak',
+'KetsukiCloak',
+'Akatsuki Cloak',
+'Reanimation Cloak',
+'Travelers Cloak',
+'Uchiha Cape',
+'Uchiha Cloak',
+'Minato Cloak',
+'Hyuga Cloak',
+'Cat Cloak',
+'Scary Cloak',
+"Jiraiya's Cloak",
+'Hokage Cloak',
+'Mizukage Cloak',
+'Raikage Cloak',
+'Kazekage Cloak',
+'Tsuchikage Cloak',
+'Uzukage Cloak',
+"Gojo's Cloak",
+'Yin Cloak',
+'White Cloak',
+'Dark Cloak',
+'Light Cloak',
+'BlackCloakV2',
+'OpenRedCloak',
+'OpenBlackCloak',
+'OpenWhiteCloak',
+'EdoRobe',
+'LegRobe',
+'LegRobeShort',
+'KaraRobe',
+'Danzo',
+'Danzo2',
+'CloudFlak',
+'FoundationFlak',
+'FoundationFlakv2',
+'LeafFlak',
+'MistFlak',
+'SandFlak',
+'StoneFlak',
+'AntiErnCloak',
+'KillaBeeFlak',
+'KillaBeeFlakV2',
+'RedCeintureOLD',
+'RedCeinture',
+'SaruArmor',
+'JiraiyaArmor',
+'WarObito',
+'BlackFlak',
+'LegRobeShortUchiha',
+'LegRobeUchihaT',
+'LegRobeUchihaT2',
+'MadaraOtsu',
+'OtsuCloak',
+'OtsuCloakV2',
+'BlackOtsuCloakV2',
+'UzuCloak',
+'NewRootAnbuFlak',
+'MarineCape',
+'ShinobiBlackShirt',
+'ShinobiBlackShirtV2',
+'AnbuShirtWithFlak',
+'NewKonohaFlak',
+'NewSunaFlak',
+'NewMistFlak',
+'NewIwaFlakV1',
+'NewIwaFlakV2',
+'NewIwaFlakV3',
+'NewCloudFlak',
+'Akatsuki Robe',
+'RaikageArmor',
+'SenjuArmorBlack',
+'SenjuArmorRed',
+'SenjuArmorBlue',
+'SenjuArmorGray',
+'SilverArmGuard',
+'SilverArmGuardV2',
+'Diamond Armour',
+'Beetle Armor',
+'Crystal Armor',
+'Samurai Armor',
+'Hashirama Armor',
+'Madara Armor',
+'Tobiramas Armor',
+'Senju Armor',
+'Uchiha Armor',
+'Uchiha Maybe Cloak',
+'Kakuzu Armor',
+'Reanimation Face',
+'JuubitoEquipment',
+'JuubitoChar',
+'Anbu Flak',
+'Flak',
+'Gold Ring',
+'Rose Ring',
+'Black Ring',
+'Chakra Ring',
+'Ring of Vitality',
+'Guild Ring',
+'Broken Gold Ring',
+'Broken Bronze Ring',
+'Broken Silver Ring',
+'Bronze Ring',
+'Silver Ring',
+'Ruby Earrings',
+'Sapphire Necklace',
+'Poisonous Earring',
+'Bronze Necklace',
+'Silver Necklace',
+'Gold Necklace',
+'ElectricPath',
+'ElectricPathV2',
+'AnimalPath',
+'HumanPath',
+'OtsuOrbsBack',
+'1Tails',
+'9Tails',
+'RedSoundBelt',
+'Weighted Gear',
+'MinatoHairKunaiRed',
+'KakashiHairUp',
+'AdultNarutoHair',
+'HashiramaHair',
+'YoungNarutoHair',
+'ShisuiHair',
+'MadaraHair',
+'MinatoHair',
+'MinatoHairKunai',
+'PretaHair',
+'NakaraHair',
+'KetsuHair',
+'ZetsuHair',
+'ObitoHair',
+'NagatoHair',
+'ItachiHair',
+'SasukeAdult',
+'SanjiHair',
+'LuffyHair',
+'LuffyHat',
+'ArgeosHair',
+'coolguysdont2',
+'real_goku_hair',
+'Punk Spikes',
+'PantherHair',
+'WhiteManBun',
+'White Messy Cat Boy Hair',
+'MessyHairstyleAccessory',
+'Karin Uzumaki Hair',
+'Boruto Jougan Hair',
+'ArgeosScroll',
+'ToadSageScroll',
+'SnakeSageScroll',
+'DragonSageScroll',
+'SlugSageScroll',
+'MonkeySageScroll',
+'ShisuiFlak'
+];
+
+
+/* =========================================================
+   TALENTS
+========================================================= */
+
+const talents=[
+["Zeus' Blessing",'Legendary'],
+['Problematic Spark','Legendary'],
+['Flames of Revival','Legendary'],
+['Lightning Wisp','Legendary'],
+['Wind Wisp','Legendary'],
+['Earth Wisp','Legendary'],
+['Water Wisp','Legendary'],
+['Flame Wisp','Legendary'],
+["Blades Will",'Legendary'],
+['My Ninja Way','Legendary'],
+['Inner Focus','Legendary'],
+['Aerial Supremacy','Legendary'],
+['Lightning Speed','Rare'],
+['Hydrophobia','Rare'],
+['Rapid Cauterization','Rare'],
+['Storm Caller','Rare'],
+['Iron Man','Rare'],
+['Tough Skin','Rare'],
+['Solid Stone','Rare'],
+['Fight or Flight','Rare'],
+['Chakra Vamp','Rare'],
+['Elusive','Rare'],
+['Feather Weight','Rare'],
+['Mitotic Flow','Rare'],
+['Advanced Pryrokenetics','Rare'],
+['Quick Flame','Rare'],
+['Carrying Winds','Rare'],
+['Mud Manipulation','Rare'],
+['Fearless','Common'],
+['Iron Will','Common'],
+['Trickster','Common'],
+['Flying Spark','Common'],
+['Cloaking Winds','Common'],
+['Shock Control','Common'],
+['Burly Body','Common'],
+['Big Body','Common'],
+['Reanimated','Special'],
+['Chakra Drain','Special'],
+['Light Weight','Special']
+];
+
+
+/* =========================================================
+   ITEMS
+========================================================= */
+
+const items=[
+'Common Loot Scroll',
+'Uncommon Loot Scroll',
+'Rare Loot Scroll',
+'Legendary Loot Scroll',
+'Exotic Loot Scroll',
+'Beast Loot Scroll',
+'Cosmetic Scroll',
+'Earth Training Scroll',
+'Flame Training Scroll',
+'Lightning Training Scroll',
+'Medical Training Scroll',
+'Water Training Scroll',
+'Wind Training Scroll',
+'Jutsu Scroll',
+'Sage Scroll',
+'Ninpo Scroll',
+'Eyeball Scroll',
+'Shadow Scroll',
+'Scroll Of Multiple Shadow Clones',
+'Earth Scroll',
+'Heaven Scroll',
+'Fire Scroll',
+'Water Scroll',
+'Wind Scroll',
+'Earth Scroll',
+'Lightning Scroll',
+'Medical Scroll',
+'Jutsu Scroll',
+'Mythical Weapon Scroll',
+'Toad Sage Scroll',
+'Snake Sage Scroll',
+'Dragon Sage Scroll',
+'Slug Sage Scroll',
+'Monkey Sage Scroll',
+'Rat Sage Scroll',
+'Cat Sage Scroll',
+'Senju Sage Scroll',
+'10 Ryo',
+'15 Ryo',
+'50 Ryo',
+'Emerald',
+'Diamond',
+'Amethyst',
+'Sapphire',
+'Ruby',
+'Bronze Cup',
+'Silver Cup',
+'Gold Cup',
+'Grand Bronze Cup',
+'Grand Silver Cup',
+'Grand Gold Cup',
+'Minor Healing Potion',
+'Health Potion',
+'Gauntlets',
+'Eight Gates Unlocked',
+'Chakra Fruit',
+'Smoke bombs',
+'Ramen',
+'Bean',
+'Marked Kunai',
+'Sound Door',
+'Akatsuki Door',
+'Spawn Tailed Beast',
+'Chakra Paper',
+'Spoon',
+'Pushups',
+'Wheel of adaptation',
+'Super Boosted'
+];
+
+
+const ingredients=[
+'Ginseng Root',
+'Blood Lotus',
+'Sage Grass',
+'Spirit Moss',
+"Devil's Ivy",
+'Ember Flower',
+'Frost Petal',
+'Thunder Leaf',
+'Bamboo Stick',
+'Charcoal Shards',
+'River Stones',
+'Crystal Dust',
+'Sugar Crystals',
+'Honeycomb',
+'Chakra Resin',
+'Moonlit Dew',
+'Stick',
+'Rock',
+'Zipline'
+];
+
+
+const npcs=[
+'Bandit',
+'Manda',
+'Gamabunta'
+];
+
+
+const bosses=[
+'Manda — Sage Boss',
+'Gamabunta — Sage Boss',
+'1 Tailed Beast — Shukaku',
+'2 Tailed Beast — Matatabi',
+'3 Tailed Beast — Isobu',
+'4 Tailed Beast — Son Gokū',
+'5 Tailed Beast — Kokuō',
+'6 Tailed Beast — Saiken',
+'7 Tailed Beast — Chōmei',
+'8 Tailed Beast — Gyūki',
+'9 Tailed Beast — Kurama'
+];
+
+
+const rarityList=[
+'Common',
+'Rare',
+'Legendary',
+'Exotic',
+'Mythical',
+'Unobtainable'
+];
+
+
+/* =========================================================
+   VISUAL IMAGES
+========================================================= */
+
+const animeImages={
+
+'Fire':
+'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=600&auto=format&fit=crop',
+
+'Lightning':
+'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=600&auto=format&fit=crop',
+
+'Water':
+'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop',
+
+'Wind':
+'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600&auto=format&fit=crop',
+
+'Earth':
+'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop',
+
+'Taijutsu':
+'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop',
+
+'Kenjutsu':
+'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop',
+
+'Medical':
+'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=600&auto=format&fit=crop',
+
+'Leaf':
+'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop',
+
+'Sand':
+'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop',
+
+'Mist':
+'https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop',
+
+'Stone':
+'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop',
+
+'Cloud':
+'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop',
+
+'Special':
+'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop'
+
 };
+
+
+/* =========================================================
+   CATALOG
+========================================================= */
 
 const catalog={
-'Clans':clans.map(x=>({name:x[0],rarity:x[1],group:x[2],details:x[3],extra:x[4]})),
-'Dōjutsu':eyes.map(x=>({name:x[0],rarity:x[1],group:x[2],details:[]})),
-'Jutsu — Taijutsu':jutsu.Taijutsu.map(x=>({name:x,group:'Taijutsu',details:[]})),
-'Jutsu — Kenjutsu':jutsu.Kenjutsu.map(x=>({name:x,group:'Kenjutsu',details:[]})),
-'Jutsu — Fire':jutsu.Fire.map(x=>({name:x.name,group:'Fire',rank:x.rank,videoUrl:x.videoUrl,details:[]})),
-'Jutsu — Water':jutsu.Water.map(x=>({name:x,group:'Water',details:[]})),
-'Jutsu — Wind':jutsu.Wind.map(x=>({name:x,group:'Wind',details:[]})),
-'Jutsu — Lightning':jutsu.Lightning.map(x=>({name:x.name,group:'Lightning',rank:x.rank,videoUrl:x.videoUrl,details:[]})),
-'Jutsu — Earth':jutsu.Earth.map(x=>({name:x,group:'Earth',details:[]})),
-'Jutsu — Medical':jutsu.Medical.map(x=>({name:x,group:'Medical',details:[]})),
-'Weapons':weapons.map(x=>({name:x,group:'Weapons',details:[]})),
-'Weapon Stats':weaponStats.map(x=>({name:x,group:'Weapon Stats',details:[]})),
-'Accessories':accessories.map(x=>({name:x,group:'Accessories',details:[]})),
-'Talents':talents.map(x=>({name:x[0],rarity:x[1],group:'Talents',details:[]})),
-'Items':items.map(x=>({name:x,group:'Items',details:[]})),
-'Ingredients':ingredients.map(x=>({name:x,group:'Ingredients',details:[]})),
-'NPCs':npcs.map(x=>({name:x,group:'NPCs',details:[]})),
-'Bosses':bosses.map(x=>({name:x,group:'Bosses',details:[]})),
-'Rarities':rarityList.map(x=>({name:x,rarity:x,group:'Rarity',details:[]}))
+
+'Clans':
+  clans.map(x=>({
+    name:x[0],
+    rarity:x[1],
+    group:x[2],
+    details:x[3],
+    extra:x[4]
+  })),
+
+'Dōjutsu':
+  eyes.map(x=>({
+    name:x[0],
+    rarity:x[1],
+    group:x[2],
+    details:[]
+  })),
+
+'Jutsu — Taijutsu':
+  jutsu.Taijutsu.map(x=>({
+    name:x,
+    group:'Taijutsu',
+    details:[]
+  })),
+
+'Jutsu — Kenjutsu':
+  jutsu.Kenjutsu.map(x=>({
+    name:x,
+    group:'Kenjutsu',
+    details:[]
+  })),
+
+'Jutsu — Fire':
+  jutsu.Fire.map(x=>({
+    name:x.name,
+    group:'Fire',
+    rank:x.rank,
+    videoUrl:x.videoUrl,
+    details:[]
+  })),
+
+'Jutsu — Water':
+  jutsu.Water.map(x=>({
+    name:x,
+    group:'Water',
+    details:[]
+  })),
+
+'Jutsu — Wind':
+  jutsu.Wind.map(x=>({
+    name:x,
+    group:'Wind',
+    details:[]
+  })),
+
+'Jutsu — Lightning':
+  jutsu.Lightning.map(x=>({
+    name:x.name,
+    group:'Lightning',
+    rank:x.rank,
+    videoUrl:x.videoUrl,
+    details:[]
+  })),
+
+'Jutsu — Earth':
+  jutsu.Earth.map(x=>({
+    name:x,
+    group:'Earth',
+    details:[]
+  })),
+
+'Jutsu — Medical':
+  jutsu.Medical.map(x=>({
+    name:x,
+    group:'Medical',
+    details:[]
+  })),
+
+'Weapons':
+  weapons.map(x=>({
+    name:x,
+    group:'Weapons',
+    details:[]
+  })),
+
+'Weapon Stats':
+  weaponStats.map(x=>({
+    name:x,
+    group:'Weapon Stats',
+    details:[]
+  })),
+
+'Accessories':
+  accessories.map(x=>({
+    name:x,
+    group:'Accessories',
+    details:[]
+  })),
+
+'Talents':
+  talents.map(x=>({
+    name:x[0],
+    rarity:x[1],
+    group:'Talents',
+    details:[]
+  })),
+
+'Items':
+  items.map(x=>({
+    name:x,
+    group:'Items',
+    details:[]
+  })),
+
+'Ingredients':
+  ingredients.map(x=>({
+    name:x,
+    group:'Ingredients',
+    details:[]
+  })),
+
+'NPCs':
+  npcs.map(x=>({
+    name:x,
+    group:'NPCs',
+    details:[]
+  })),
+
+'Bosses':
+  bosses.map(x=>({
+    name:x,
+    group:'Bosses',
+    details:[]
+  })),
+
+'Rarities':
+  rarityList.map(x=>({
+    name:x,
+    rarity:x,
+    group:'Rarity',
+    details:[]
+  }))
+
 };
 
-let currentTab='Clans', currentFilter='all', currentSubGroup='all';
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentTab='Clans';
+let currentFilter='all';
+let currentSubGroup='all';
+
+
+/* =========================================================
+   TABS
+========================================================= */
 
 function tabs(){
-    const el=document.getElementById('dbTabs');
-    el.innerHTML=Object.keys(catalog).map(k=>`<button class="tab ${k===currentTab?'active':''}" onclick="selectTab('${k.replaceAll("'","\\'")}')">${k}</button>`).join('');
+
+  const el=document.getElementById('dbTabs');
+
+  el.innerHTML=
+    Object.keys(catalog)
+    .map(k=>`
+      <button
+        class="tab ${k===currentTab?'active':''}"
+        onclick="selectTab(${JSON.stringify(k)})"
+      >
+        ${escapeHtml(k)}
+      </button>
+    `)
+    .join('');
+
 }
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
 
 function filters(){
-    const el=document.getElementById('filters');
-    const values=currentTab==='Clans'?['all','Leaf','Sand','Mist','Stone','Cloud','Special']:currentTab==='Talents'?['all','Common','Rare','Legendary','Special']:[];
-    
-    if(currentTab.startsWith('Jutsu — ') || currentTab === 'Clans'){
-        el.innerHTML=`<div style="color:#727d8e;padding:8px;font-size:12px">Visual anime category cards enabled above. Click any card to filter instantly.</div>`;
-        return;
-    }
-    
-    el.innerHTML=values.length?values.map(v=>`<button class="filter ${currentFilter===v?'active':''}" onclick="setFilter('${v}')">${v==='all'?'All':v}</button>`).join(''):`<div style="color:#727d8e;padding:8px;font-size:12px">Use global search for this category.</div>`;
+
+  const el=document.getElementById('filters');
+
+  const values =
+    currentTab==='Clans'
+      ? ['all','Leaf','Sand','Mist','Stone','Cloud','Special']
+      : currentTab==='Talents'
+      ? ['all','Common','Rare','Legendary','Special']
+      : [];
+
+  if(
+    currentTab.startsWith('Jutsu — ')
+    ||
+    currentTab==='Clans'
+  ){
+
+    el.innerHTML=`
+      <div
+        style="
+          color:#727d8e;
+          padding:8px;
+          font-size:12px
+        "
+      >
+        Visual category cards are enabled above.
+        Click any card to filter instantly.
+      </div>
+    `;
+
+    return;
+  }
+
+  el.innerHTML =
+    values.length
+      ? values.map(v=>`
+          <button
+            class="filter ${currentFilter===v?'active':''}"
+            onclick="setFilter(${JSON.stringify(v)})"
+          >
+            ${v==='all'?'All':escapeHtml(v)}
+          </button>
+        `).join('')
+      : `
+        <div
+          style="
+            color:#727d8e;
+            padding:8px;
+            font-size:12px
+          "
+        >
+          Use global search for this category.
+        </div>
+      `;
+
 }
+
+
+/* =========================================================
+   TAB SELECTION
+========================================================= */
 
 function selectTab(k){
-    currentTab=k;
-    currentFilter='all';
-    currentSubGroup='all';
-    tabs();
-    filters();
-    render();
+
+  currentTab=k;
+  currentFilter='all';
+  currentSubGroup='all';
+
+  tabs();
+  filters();
+  render();
+
 }
+
+
+/* =========================================================
+   FILTER SELECTION
+========================================================= */
 
 function setFilter(v){
-    currentFilter=v;
-    filters();
-    render();
+
+  currentFilter=v;
+
+  filters();
+  render();
+
 }
+
 
 function selectSubGroup(sub){
-    currentSubGroup = currentSubGroup === sub ? 'all' : sub;
-    render();
+
+  currentSubGroup =
+    currentSubGroup===sub
+      ? 'all'
+      : sub;
+
+  render();
+
 }
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHtml(value){
+
+  return String(value ?? '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
+
+}
+
+
+/* =========================================================
+   RENDER DATABASE
+========================================================= */
 
 function render(){
-    const trelloContainer = document.getElementById('trelloVisualContainer');
-    const visualGrid = document.getElementById('trelloVisualGrid');
-    const containerTitle = document.getElementById('visualContainerTitle');
-    const dbLayout = document.getElementById('databaseLayout');
-    
-    // Render anime visual card selector for Jutsu categories
-    if(currentTab.startsWith('Jutsu — ')){
-        trelloContainer.style.display = 'block';
-        containerTitle.textContent = 'Jutsu Elemental Skill Trees';
-        dbLayout.style.display = 'grid';
-        
-        const jutsuCategories = ['Jutsu — Fire', 'Jutsu — Lightning', 'Jutsu — Water', 'Jutsu — Wind', 'Jutsu — Earth', 'Jutsu — Taijutsu', 'Jutsu — Kenjutsu', 'Jutsu — Medical'];
-        visualGrid.innerHTML = jutsuCategories.map(cat => {
-            const elName = cat.replace('Jutsu — ', '');
-            const img = animeImages[elName] || animeImages['Fire'];
-            const count = (catalog[cat] || []).length;
-            const isActive = currentTab === cat;
-            return `
-                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)':''}" onclick="selectTab('${cat}')">
-                    <img class="trello-img" src="${img}" alt="${elName}">
-                    <div class="trello-overlay"></div>
-                    <div class="trello-content">
-                        <h3>${elName}</h3>
-                        <span class="trello-count">${count} spells</span>
-                    </div>
-                </div>
-            `;
-        }).join('');
-    } 
-    // Render anime visual card selector for Clans by Village
-    else if(currentTab === 'Clans'){
-        trelloContainer.style.display = 'block';
-        containerTitle.textContent = 'Village Clan Hubs';
-        dbLayout.style.display = 'grid';
-        
-        const villages = ['Leaf', 'Sand', 'Mist', 'Stone', 'Cloud', 'Special'];
-        visualGrid.innerHTML = villages.map(v => {
-            const img = animeImages[v] || animeImages['Leaf'];
-            const count = (catalog['Clans'] || []).filter(c => c.group === v).length;
-            const isActive = currentSubGroup === v;
-            return `
-                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)':''}" onclick="selectSubGroup('${v}')">
-                    <img class="trello-img" src="${img}" alt="${v}">
-                    <div class="trello-overlay"></div>
-                    <div class="trello-content">
-                        <h3>Hidden ${v}</h3>
-                        <span class="trello-count">${count} clans</span>
-                    </div>
-                </div>
-            `;
-        }).join('');
-    } else {
-        trelloContainer.style.display = 'none';
-        dbLayout.style.display = 'grid';
-    }
 
-    const data=catalog[currentTab]||[];
-    let q=(document.getElementById('search')?.value||'').trim().toLowerCase();
-    
-    let out=data.filter(x=>{
-        const matchFilter = currentFilter === 'all' || x.rarity === currentFilter;
-        const matchSubGroup = currentSubGroup === 'all' || x.group === currentSubGroup;
-        const hay=[x.name,x.rarity,x.group,(x.details||[]).join(' '),x.extra||''].join(' ').toLowerCase();
-        return matchFilter && matchSubGroup && (!q || hay.includes(q));
+  const trelloContainer =
+    document.getElementById('trelloVisualContainer');
+
+  const visualGrid =
+    document.getElementById('trelloVisualGrid');
+
+  const containerTitle =
+    document.getElementById('visualContainerTitle');
+
+  const dbLayout =
+    document.getElementById('databaseLayout');
+
+
+  /* =========================
+     JUTSU VISUAL CARDS
+  ========================= */
+
+  if(currentTab.startsWith('Jutsu — ')){
+
+    trelloContainer.style.display='block';
+
+    containerTitle.textContent=
+      'Jutsu Elemental Skill Trees';
+
+    dbLayout.style.display='grid';
+
+
+    const jutsuCategories=[
+      'Jutsu — Fire',
+      'Jutsu — Lightning',
+      'Jutsu — Water',
+      'Jutsu — Wind',
+      'Jutsu — Earth',
+      'Jutsu — Taijutsu',
+      'Jutsu — Kenjutsu',
+      'Jutsu — Medical'
+    ];
+
+
+    visualGrid.innerHTML=
+      jutsuCategories.map(cat=>{
+
+        const elName=
+          cat.replace('Jutsu — ','').trim();
+
+        const img=
+          animeImages[elName] ||
+          animeImages.Fire;
+
+        const count=
+          (catalog[cat]||[]).length;
+
+        const isActive=
+          currentTab===cat;
+
+
+        return `
+
+          <div
+            class="trello-card"
+            style="
+              ${isActive
+                ? 'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)'
+                : ''}
+            "
+            onclick="selectTab(${JSON.stringify(cat)})"
+          >
+
+            <img
+              class="trello-img"
+              src="${img}"
+              alt="${escapeHtml(elName)}"
+            >
+
+            <div class="trello-overlay"></div>
+
+            <div class="trello-content">
+
+              <h3>
+                ${escapeHtml(elName)}
+              </h3>
+
+              <span class="trello-count">
+                ${count} spells
+              </span>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join('');
+
+  }
+
+
+  /* =========================
+     CLAN VISUAL CARDS
+  ========================= */
+
+  else if(currentTab==='Clans'){
+
+    trelloContainer.style.display='block';
+
+    containerTitle.textContent=
+      'Village Clan Hubs';
+
+    dbLayout.style.display='grid';
+
+
+    const villages=[
+      'Leaf',
+      'Sand',
+      'Mist',
+      'Stone',
+      'Cloud',
+      'Special'
+    ];
+
+
+    visualGrid.innerHTML=
+      villages.map(v=>{
+
+        const img=
+          animeImages[v] ||
+          animeImages.Leaf;
+
+        const count=
+          (catalog.Clans||[])
+          .filter(c=>c.group===v)
+          .length;
+
+        const isActive=
+          currentSubGroup===v;
+
+
+        return `
+
+          <div
+            class="trello-card"
+            style="
+              ${isActive
+                ? 'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)'
+                : ''}
+            "
+            onclick="selectSubGroup(${JSON.stringify(v)})"
+          >
+
+            <img
+              class="trello-img"
+              src="${img}"
+              alt="${escapeHtml(v)}"
+            >
+
+            <div class="trello-overlay"></div>
+
+            <div class="trello-content">
+
+              <h3>
+                Hidden ${escapeHtml(v)}
+              </h3>
+
+              <span class="trello-count">
+                ${count} clans
+              </span>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join('');
+
+  }
+
+
+  else{
+
+    trelloContainer.style.display='none';
+
+    dbLayout.style.display='grid';
+
+  }
+
+
+  /* =========================
+     SEARCH + FILTER
+  ========================= */
+
+  const data=
+    catalog[currentTab]||[];
+
+  const q=
+    (document.getElementById('search')?.value||'')
+    .trim()
+    .toLowerCase();
+
+
+  const out=
+    data.filter(x=>{
+
+      const matchFilter=
+        currentFilter==='all' ||
+        x.rarity===currentFilter;
+
+      const matchSubGroup=
+        currentSubGroup==='all' ||
+        x.group===currentSubGroup;
+
+      const hay=[
+        x.name,
+        x.rarity,
+        x.group,
+        (x.details||[]).join(' '),
+        x.extra||'',
+        x.rank||''
+      ]
+      .join(' ')
+      .toLowerCase();
+
+      return (
+        matchFilter &&
+        matchSubGroup &&
+        (!q || hay.includes(q))
+      );
+
     });
-    
-    document.getElementById('count').textContent=`${out.length} entries shown in ${currentTab}`;
-    const results=document.getElementById('results');
-    const empty=document.getElementById('empty');
-    
-    if(!out.length){
-        results.innerHTML='';
-        empty.style.display='block';
-        return;
-    }
-    
-    empty.style.display='none';
-    results.innerHTML=out.map((x,i)=>`
-        <button class="card" style="text-align:left;cursor:pointer" onclick='openDetail(${JSON.stringify(x).replaceAll("'","&#39;")})'>
-            ${x.rarity?`<span class="badge ${x.rarity}">${x.rarity}</span>`:''}
-            <h3>${x.name}</h3>
-            <p>Village/Type: <strong>${x.group||'General'}</strong> ${x.rank?`• ${x.rank}`:''}</p>
-        </button>
+
+
+  document.getElementById('count').textContent=
+    `${out.length} entries shown in ${currentTab}`;
+
+
+  const results=
+    document.getElementById('results');
+
+  const empty=
+    document.getElementById('empty');
+
+
+  if(!out.length){
+
+    results.innerHTML='';
+
+    empty.style.display='block';
+
+    return;
+  }
+
+
+  empty.style.display='none';
+
+
+  results.innerHTML=
+    out.map(x=>`
+
+      <button
+        class="card"
+        style="
+          text-align:left;
+          cursor:pointer;
+          width:100%;
+        "
+        onclick='openDetail(${JSON.stringify(x).replace(/'/g,"&#39;")})'
+      >
+
+        ${
+          x.rarity
+            ? `
+              <span class="badge ${escapeHtml(x.rarity)}">
+                ${escapeHtml(x.rarity)}
+              </span>
+            `
+            : ''
+        }
+
+        <h3>
+          ${escapeHtml(x.name)}
+        </h3>
+
+        <p>
+          Village/Type:
+          <strong>
+            ${escapeHtml(x.group||'General')}
+          </strong>
+
+          ${
+            x.rank
+              ? ` • ${escapeHtml(x.rank)}`
+              : ''
+          }
+
+          ${
+            x.videoUrl
+              ? ' • 🎥 Video'
+              : ''
+          }
+
+        </p>
+
+      </button>
+
     `).join('');
+
 }
+
+
+/* =========================================================
+   GYAZO VIDEO SYSTEM
+========================================================= */
+
+/*
+  Converts a normal Gyazo page URL:
+
+  https://gyazo.com/ABC123
+
+  into:
+
+  https://i.gyazo.com/ABC123.mp4
+
+  This allows the HTML5 <video> player to attempt
+  direct playback.
+*/
+
+function gyazoToMp4(url){
+
+  if(!url){
+    return '';
+  }
+
+  const match=
+    url.match(
+      /gyazo\.com\/([a-zA-Z0-9]+)/
+    );
+
+  if(!match){
+    return '';
+  }
+
+  return `https://i.gyazo.com/${match[1]}.mp4`;
+
+}
+
+
+/*
+  Extract the Gyazo ID so we can create
+  a normal fallback link.
+*/
+
+function getGyazoId(url){
+
+  if(!url){
+    return '';
+  }
+
+  const match=
+    url.match(
+      /gyazo\.com\/([a-zA-Z0-9]+)/
+    );
+
+  return match
+    ? match[1]
+    : '';
+
+}
+
+
+/* =========================================================
+   OPEN DETAIL
+========================================================= */
 
 function openDetail(item){
-    const modal=document.getElementById('detail');
-    const title=document.getElementById('detailTitle');
-    const body=document.getElementById('detailBody');
-    
-    let videoSection="";
-    if(item.videoUrl){
-        videoSection=`<div style="margin-top:14px;"><a class="btn red" href="${item.videoUrl}" target="_blank">Watch Anime Jutsu Demo (Gyazo)</a></div>`;
+
+  const modal=
+    document.getElementById('detail');
+
+  const title=
+    document.getElementById('detailTitle');
+
+  const body=
+    document.getElementById('detailBody');
+
+
+  let videoSection='';
+
+
+  /* =========================
+     VIDEO
+  ========================= */
+
+  if(item.videoUrl){
+
+    const mp4=
+      gyazoToMp4(item.videoUrl);
+
+    const gyazoId=
+      getGyazoId(item.videoUrl);
+
+
+    if(mp4){
+
+      videoSection=`
+
+        <div class="video-section">
+
+          <div class="video-title">
+            Ability Demonstration
+          </div>
+
+          <video
+            class="gyazo-player"
+            controls
+            playsinline
+            preload="metadata"
+          >
+
+            <source
+              src="${mp4}"
+              type="video/mp4"
+            >
+
+            Your browser does not support
+            HTML5 video.
+
+          </video>
+
+
+          <div class="video-fallback">
+
+            <a
+              class="btn red"
+              href="${escapeHtml(item.videoUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Gyazo
+            </a>
+
+            ${
+              gyazoId
+                ? `
+                  <button
+                    class="btn"
+                    onclick="copyVideoUrl(${JSON.stringify(mp4)})"
+                  >
+                    Copy MP4 Link
+                  </button>
+                `
+                : ''
+            }
+
+          </div>
+
+
+          <div class="video-status">
+            If the video does not load above, use
+            "Open Gyazo" to view the original clip.
+          </div>
+
+        </div>
+
+      `;
+
     }
-    
-    let detailsHtml="";
-    if(item.details && item.details.length){
-        detailsHtml=`<p style="margin-top:10px;color:var(--muted)"><strong>Abilities / Jutsu Moveset:</strong><br>${item.details.join('<br>')}</p>`;
+
+    else{
+
+      videoSection=`
+
+        <div class="video-section">
+
+          <a
+            class="btn red"
+            href="${escapeHtml(item.videoUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch Anime Jutsu Demo — Gyazo
+          </a>
+
+        </div>
+
+      `;
+
     }
-    
-    title.innerHTML=`<h3 style="margin:0">${item.name}</h3>`;
-    body.innerHTML=`
-        ${item.rarity?`<span class="badge ${item.rarity}">${item.rarity}</span>`:''}
-        <p style="margin:4px 0"><strong>Category:</strong> ${item.group || currentTab}</p>
-        ${item.rank?`<p style="margin:4px 0"><strong>Requirement:</strong> ${item.rank}</p>`:''}
-        ${detailsHtml}
-        ${videoSection}
+
+  }
+
+
+  /* =========================
+     DETAILS
+  ========================= */
+
+  let detailsHtml='';
+
+
+  if(
+    item.details &&
+    item.details.length
+  ){
+
+    detailsHtml=`
+
+      <p
+        style="
+          margin-top:10px;
+          color:var(--muted)
+        "
+      >
+
+        <strong>
+          Abilities / Jutsu Moveset:
+        </strong>
+
+        <br>
+
+        ${item.details
+          .map(x=>escapeHtml(x))
+          .join('<br>')}
+
+      </p>
+
     `;
-    modal.classList.add('open');
+
+  }
+
+
+  /* =========================
+     TITLE
+  ========================= */
+
+  title.innerHTML=`
+
+    <h3 style="margin:0">
+
+      ${escapeHtml(item.name)}
+
+      ${
+        item.videoUrl
+          ? `<span style="
+                font-size:13px;
+                margin-left:6px;
+              ">🎥</span>`
+          : ''
+      }
+
+    </h3>
+
+  `;
+
+
+  /* =========================
+     BODY
+  ========================= */
+
+  body.innerHTML=`
+
+    ${
+      item.rarity
+        ? `
+          <span class="badge ${escapeHtml(item.rarity)}">
+            ${escapeHtml(item.rarity)}
+          </span>
+        `
+        : ''
+    }
+
+
+    <p style="margin:4px 0">
+
+      <strong>
+        Category:
+      </strong>
+
+      ${escapeHtml(item.group || currentTab)}
+
+    </p>
+
+
+    ${
+      item.rank
+        ? `
+          <p style="margin:4px 0">
+
+            <strong>
+              Requirement:
+            </strong>
+
+            ${escapeHtml(item.rank)}
+
+          </p>
+        `
+        : ''
+    }
+
+
+    ${detailsHtml}
+
+
+    ${videoSection}
+
+  `;
+
+
+  modal.classList.add('open');
+
+
+  /*
+    Scroll the detail box back to the top
+    every time a new item is opened.
+  */
+
+  const box=
+    modal.querySelector('.detailbox');
+
+  if(box){
+    box.scrollTop=0;
+  }
+
 }
+
+
+/* =========================================================
+   COPY MP4
+========================================================= */
+
+function copyVideoUrl(url){
+
+  navigator.clipboard
+    .writeText(url)
+    .then(()=>{
+
+      alert('Direct MP4 link copied!');
+
+    })
+    .catch(()=>{
+
+      prompt(
+        'Copy the MP4 link:',
+        url
+      );
+
+    });
+
+}
+
+
+/* =========================================================
+   CLOSE DETAIL
+========================================================= */
 
 function closeDetail(){
-    document.getElementById('detail').classList.remove('open');
+
+  const modal=
+    document.getElementById('detail');
+
+  modal.classList.remove('open');
+
+
+  /*
+    Stop video when modal closes.
+    This prevents the audio from continuing.
+  */
+
+  const video=
+    modal.querySelector('video');
+
+  if(video){
+
+    video.pause();
+
+    video.currentTime=0;
+
+  }
+
 }
+
+
+function closeDetailOutside(event){
+
+  if(
+    event.target===
+    document.getElementById('detail')
+  ){
+
+    closeDetail();
+
+  }
+
+}
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener(
+  'keydown',
+  event=>{
+
+    if(event.key==='Escape'){
+
+      closeDetail();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
 
 function globalSearch(val){
-    render();
+
+  render();
+
 }
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
 
 function go(id,btn){
-    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-    if(btn)btn.classList.add('active');
-    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+
+  document
+    .querySelectorAll('.nav button')
+    .forEach(b=>
+      b.classList.remove('active')
+    );
+
+  if(btn){
+
+    btn.classList.add('active');
+
+  }
+
+  document
+    .getElementById(id)
+    ?.scrollIntoView({
+      behavior:'smooth'
+    });
+
 }
 
-// Initialize Codes
-document.getElementById('codesGrid').innerHTML=codes.map(c=>`<div class="card code"><div><span class="badge">CODE</span><h3>${c[0]}</h3><p>${c[1]}</p></div><button class="copy" onclick="navigator.clipboard.writeText('${c[0]}')">Copy</button></div>`).join('');
+
+/* =========================================================
+   INITIALIZE CODES
+========================================================= */
+
+document.getElementById('codesGrid').innerHTML=
+
+  codes.map(c=>`
+
+    <div class="card code">
+
+      <div>
+
+        <span class="badge">
+          CODE
+        </span>
+
+        <h3>
+          ${escapeHtml(c[0])}
+        </h3>
+
+        <p>
+          ${escapeHtml(c[1])}
+        </p>
+
+      </div>
+
+
+      <button
+        class="copy"
+        onclick="copyCode(${JSON.stringify(c[0])})"
+      >
+        Copy
+      </button>
+
+    </div>
+
+  `).join('');
+
+
+function copyCode(code){
+
+  navigator.clipboard
+    .writeText(code)
+    .then(()=>{
+
+      alert(
+        `"${code}" copied!`
+      );
+
+    })
+    .catch(()=>{
+
+      prompt(
+        'Copy this code:',
+        code
+      );
+
+    });
+
+}
+
+
+/* =========================================================
+   INITIALIZE DATABASE
+========================================================= */
 
 tabs();
 filters();
 render();
+
 </script>
+
 </body>
 </html>
