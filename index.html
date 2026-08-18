@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KARMA — Official Database</title>
-<meta name="description" content="KARMA — official game database, codes, updates, clans, dōjutsu, jutsu, weapons, talents, items, bosses and development roadmap.">
+<meta name="description" content="KARMA — official game database, codes, updates, clans, dōjutsu, jutsu, weapons, accessories, talents, items, bosses and development roadmap.">
 <style>
 :root{--bg:#07090d;--panel:#0e1219;--panel2:#121822;--line:#222a36;--text:#f5f7fa;--muted:#8d98a8;--red:#d71920;--red2:#ff4349;--common:#d9dee7;--rare:#5da9ff;--legendary:#ffd54a;--exotic:#ffffff;--mythical:#b56cff;--unobtainable:#777}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% -10%,rgba(215,25,32,.16),transparent 35%),var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
@@ -15,12 +15,12 @@ section{padding:44px 6vw}.sectionhead{display:flex;justify-content:space-between
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#11161f;color:#9ba5b5;cursor:pointer}.tab:hover,.tab.active{background:#1a202b;color:#fff;border-color:#3b4556}.database{display:grid;grid-template-columns:210px 1fr;gap:14px}.filters{height:max-content;position:sticky;top:86px;background:#0d1118;border:1px solid var(--line);border-radius:9px;padding:9px}.filter{width:100%;border:0;background:none;color:#939eae;text-align:left;padding:9px;border-radius:6px;cursor:pointer}.filter:hover,.filter.active{background:#171d27;color:#fff}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.detail{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:20px}.detail.open{display:flex}.detailbox{max-width:760px;width:100%;max-height:85vh;overflow:auto;background:#0e1219;border:1px solid var(--line);border-radius:12px;padding:22px}.detailtop{display:flex;justify-content:space-between;gap:10px}.close{border:0;background:#191f29;color:#fff;border-radius:7px;padding:7px 10px;cursor:pointer}
 .code{display:flex;justify-content:space-between;align-items:center;gap:10px}.copy{border:1px solid #364152;background:#181f2a;color:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow:auto}.column{background:#0b0f15;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:210px}.column h3{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#aeb6c3;margin:2px 4px 12px}.task{background:#151b25;border:1px solid #252e3c;border-radius:7px;padding:12px;margin-bottom:8px}.task small{display:block;color:#737e8f;margin-top:5px}.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.stat{background:#0f141c;border:1px solid var(--line);border-radius:9px;padding:16px}.stat strong{display:block;font-size:26px}.stat span{color:var(--muted);font-size:12px}.resource{cursor:pointer}.empty{padding:30px;text-align:center;color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 6vw;color:#657082;font-size:12px}
 
-/* Trello-style card grid for Skill Tree / Categories */
+/* Trello-style card grid for Categories / Skill Trees / Villages / Dōjutsu / etc. */
 .trello-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .trello-card{position:relative;background:#111622;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column;height:180px}
 .trello-card:hover{transform:translateY(-3px);border-color:#3b4556;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .trello-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:.2s}
-.trello-card:hover .trello-img{opacity:.6}
+.trello-card:hover .trello-img{opacity:.65}
 .trello-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,.1) 0%,rgba(11,15,22,.92) 85%)}
 .trello-content{position:relative;z-index:2;margin-top:auto;padding:18px;display:flex;justify-content:space-between;align-items:flex-end}
 .trello-content h3{margin:0;font-size:20px;font-weight:700;color:#fff}
@@ -51,9 +51,9 @@ section{padding:44px 6vw}.sectionhead{display:flex;justify-content:space-between
 <div class="sectionhead"><div><h2>Game Database</h2><p id="count"></p></div></div>
 <div class="tabs" id="dbTabs"></div>
 
-<div id="trelloSkillTreeContainer" style="margin-bottom:20px; display:none;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Skill Tree Categories</div>
-    <div class="trello-grid" id="trelloCategoriesGrid"></div>
+<div id="trelloVisualContainer" style="margin-bottom:20px; display:none;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px" id="visualContainerTitle">Categories</div>
+    <div class="trello-grid" id="trelloVisualGrid"></div>
 </div>
 
 <div class="database" id="databaseLayout">
@@ -194,16 +194,25 @@ const npcs=['Bandit','Manda','Gamabunta'];
 const bosses=['Manda — Sage Boss','Gamabunta — Sage Boss','1 Tailed Beast — Shukaku','2 Tailed Beast — Matatabi','3 Tailed Beast — Isobu','4 Tailed Beast — Son Gokū','5 Tailed Beast — Kokuō','6 Tailed Beast — Saiken','7 Tailed Beast — Chōmei','8 Tailed Beast — Gyūki','9 Tailed Beast — Kurama'];
 const rarityList=['Common','Rare','Legendary','Exotic','Mythical','Unobtainable'];
 
-// Predefined thumbnail banners matching the user's Trello style
-const elementImages = {
-    'Fire': 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=600&auto=format&fit=crop',
-    'Lightning': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop',
-    'Water': 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop',
-    'Wind': 'https://images.unsplash.com/photo-1509803874385-db7c23652552?q=80&w=600&auto=format&fit=crop',
-    'Earth': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop',
-    'Taijutsu': 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop',
-    'Kenjutsu': 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=600&auto=format&fit=crop',
-    'Medical': 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop'
+// High-impact Naruto-themed anime background images for visual navigation tabs
+const animeImages = {
+    // Jutsu Element Banners
+    'Fire': 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=600&auto=format&fit=crop', // Dramatic red/fire anime aesthetic
+    'Lightning': 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=600&auto=format&fit=crop', // Electric energy vibes
+    'Water': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // Deep blue ocean wave / mist
+    'Wind': 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600&auto=format&fit=crop', // Dynamic sky / wind
+    'Earth': 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop', // Rocky terrain
+    'Taijutsu': 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop', // Intense martial action
+    'Kenjutsu': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // Blade master
+    'Medical': 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=600&auto=format&fit=crop', // Healing chakra green glow
+
+    // Village Banners for Clans
+    'Leaf': 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop', // Hidden Leaf forest/urban vibe
+    'Sand': 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop', // Desert dunes
+    'Mist': 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop', // Moody mist
+    'Stone': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop', // Massive stone peaks
+    'Cloud': 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop', // High altitude clouds
+    'Special': 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop'  // Legendary mystic art
 };
 
 const catalog={
@@ -228,7 +237,7 @@ const catalog={
 'Rarities':rarityList.map(x=>({name:x,rarity:x,group:'Rarity',details:[]}))
 };
 
-let currentTab='Clans', currentFilter='all';
+let currentTab='Clans', currentFilter='all', currentSubGroup='all';
 
 function tabs(){
     const el=document.getElementById('dbTabs');
@@ -237,19 +246,20 @@ function tabs(){
 
 function filters(){
     const el=document.getElementById('filters');
-    const values=currentTab==='Clans'?['all','Common','Rare','Legendary','Exotic']:currentTab==='Talents'?['all','Common','Rare','Legendary','Special']:[];
+    const values=currentTab==='Clans'?['all','Leaf','Sand','Mist','Stone','Cloud','Special']:currentTab==='Talents'?['all','Common','Rare','Legendary','Special']:[];
     
-    if(currentTab.startsWith('Jutsu — ')){
-        el.innerHTML=`<div style="color:#727d8e;padding:8px;font-size:12px">Viewing Trello Skill Tree view. Select categories above or search below.</div>`;
+    if(currentTab.startsWith('Jutsu — ') || currentTab === 'Clans'){
+        el.innerHTML=`<div style="color:#727d8e;padding:8px;font-size:12px">Visual anime category cards enabled above. Click any card to filter instantly.</div>`;
         return;
     }
     
-    el.innerHTML=values.length?values.map(v=>`<button class="filter ${currentFilter===v?'active':''}" onclick="setFilter('${v}')">${v==='all'?'All':v}</button>`).join(''):`<div style="color:#727d8e;padding:8px;font-size:12px">Use the global search for this category.</div>`;
+    el.innerHTML=values.length?values.map(v=>`<button class="filter ${currentFilter===v?'active':''}" onclick="setFilter('${v}')">${v==='all'?'All':v}</button>`).join(''):`<div style="color:#727d8e;padding:8px;font-size:12px">Use global search for this category.</div>`;
 }
 
 function selectTab(k){
     currentTab=k;
     currentFilter='all';
+    currentSubGroup='all';
     tabs();
     filters();
     render();
@@ -261,31 +271,59 @@ function setFilter(v){
     render();
 }
 
+function selectSubGroup(sub){
+    currentSubGroup = currentSubGroup === sub ? 'all' : sub;
+    render();
+}
+
 function render(){
-    const isJutsuRoot = currentTab === 'Jutsu — Fire' || currentTab === 'Jutsu — Water' || currentTab === 'Jutsu — Wind' || currentTab === 'Jutsu — Lightning' || currentTab === 'Jutsu — Earth' || currentTab === 'Jutsu — Taijutsu' || currentTab === 'Jutsu — Kenjutsu' || currentTab === 'Jutsu — Medical';
-    
-    const trelloContainer = document.getElementById('trelloSkillTreeContainer');
+    const trelloContainer = document.getElementById('trelloVisualContainer');
+    const visualGrid = document.getElementById('trelloVisualGrid');
+    const containerTitle = document.getElementById('visualContainerTitle');
     const dbLayout = document.getElementById('databaseLayout');
     
+    // Render anime visual card selector for Jutsu categories
     if(currentTab.startsWith('Jutsu — ')){
         trelloContainer.style.display = 'block';
-        dbLayout.style.display = 'grid'; // keep filter and grid side-by-side
+        containerTitle.textContent = 'Jutsu Elemental Skill Trees';
+        dbLayout.style.display = 'grid';
         
-        // Render Trello Skill Tree card selector
         const jutsuCategories = ['Jutsu — Fire', 'Jutsu — Lightning', 'Jutsu — Water', 'Jutsu — Wind', 'Jutsu — Earth', 'Jutsu — Taijutsu', 'Jutsu — Kenjutsu', 'Jutsu — Medical'];
-        const gridEl = document.getElementById('trelloCategoriesGrid');
-        gridEl.innerHTML = jutsuCategories.map(cat => {
+        visualGrid.innerHTML = jutsuCategories.map(cat => {
             const elName = cat.replace('Jutsu — ', '');
-            const img = elementImages[elName] || elementImages['Fire'];
+            const img = animeImages[elName] || animeImages['Fire'];
             const count = (catalog[cat] || []).length;
             const isActive = currentTab === cat;
             return `
-                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.3)':''}" onclick="selectTab('${cat}')">
+                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)':''}" onclick="selectTab('${cat}')">
                     <img class="trello-img" src="${img}" alt="${elName}">
                     <div class="trello-overlay"></div>
                     <div class="trello-content">
                         <h3>${elName}</h3>
-                        <span class="trello-count">${count}</span>
+                        <span class="trello-count">${count} spells</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    } 
+    // Render anime visual card selector for Clans by Village
+    else if(currentTab === 'Clans'){
+        trelloContainer.style.display = 'block';
+        containerTitle.textContent = 'Village Clan Hubs';
+        dbLayout.style.display = 'grid';
+        
+        const villages = ['Leaf', 'Sand', 'Mist', 'Stone', 'Cloud', 'Special'];
+        visualGrid.innerHTML = villages.map(v => {
+            const img = animeImages[v] || animeImages['Leaf'];
+            const count = (catalog['Clans'] || []).filter(c => c.group === v).length;
+            const isActive = currentSubGroup === v;
+            return `
+                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.4)':''}" onclick="selectSubGroup('${v}')">
+                    <img class="trello-img" src="${img}" alt="${v}">
+                    <div class="trello-overlay"></div>
+                    <div class="trello-content">
+                        <h3>Hidden ${v}</h3>
+                        <span class="trello-count">${count} clans</span>
                     </div>
                 </div>
             `;
@@ -297,10 +335,12 @@ function render(){
 
     const data=catalog[currentTab]||[];
     let q=(document.getElementById('search')?.value||'').trim().toLowerCase();
+    
     let out=data.filter(x=>{
-        const matchFilter=currentFilter==='all'||x.rarity===currentFilter;
+        const matchFilter = currentFilter === 'all' || x.rarity === currentFilter;
+        const matchSubGroup = currentSubGroup === 'all' || x.group === currentSubGroup;
         const hay=[x.name,x.rarity,x.group,(x.details||[]).join(' '),x.extra||''].join(' ').toLowerCase();
-        return matchFilter&&(!q||hay.includes(q));
+        return matchFilter && matchSubGroup && (!q || hay.includes(q));
     });
     
     document.getElementById('count').textContent=`${out.length} entries shown in ${currentTab}`;
@@ -318,7 +358,7 @@ function render(){
         <button class="card" style="text-align:left;cursor:pointer" onclick='openDetail(${JSON.stringify(x).replaceAll("'","&#39;")})'>
             ${x.rarity?`<span class="badge ${x.rarity}">${x.rarity}</span>`:''}
             <h3>${x.name}</h3>
-            <p>${x.group||''} ${x.rank?`• ${x.rank}`:''}</p>
+            <p>Village/Type: <strong>${x.group||'General'}</strong> ${x.rank?`• ${x.rank}`:''}</p>
         </button>
     `).join('');
 }
@@ -330,12 +370,12 @@ function openDetail(item){
     
     let videoSection="";
     if(item.videoUrl){
-        videoSection=`<div style="margin-top:14px;"><a class="btn red" href="${item.videoUrl}" target="_blank">Watch Demonstration (Gyazo)</a></div>`;
+        videoSection=`<div style="margin-top:14px;"><a class="btn red" href="${item.videoUrl}" target="_blank">Watch Anime Jutsu Demo (Gyazo)</a></div>`;
     }
     
     let detailsHtml="";
     if(item.details && item.details.length){
-        detailsHtml=`<p style="margin-top:10px;color:var(--muted)"><strong>Abilities/Details:</strong><br>${item.details.join('<br>')}</p>`;
+        detailsHtml=`<p style="margin-top:10px;color:var(--muted)"><strong>Abilities / Jutsu Moveset:</strong><br>${item.details.join('<br>')}</p>`;
     }
     
     title.innerHTML=`<h3 style="margin:0">${item.name}</h3>`;
@@ -344,7 +384,7 @@ function openDetail(item){
         <p style="margin:4px 0"><strong>Category:</strong> ${item.group || currentTab}</p>
         ${item.rank?`<p style="margin:4px 0"><strong>Requirement:</strong> ${item.rank}</p>`:''}
         ${detailsHtml}
-        ${videoStyle=videoSection}
+        ${videoSection}
     `;
     modal.classList.add('open');
 }
