@@ -14,6 +14,18 @@
 section{padding:44px 6vw}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.sectionhead h2{margin:0;font-size:28px}.sectionhead p{margin:6px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{background:linear-gradient(180deg,#121823,#0e131b);border:1px solid var(--line);border-radius:10px;padding:18px;transition:.16s}.card:hover{transform:translateY(-2px);border-color:#3b4556}.card h3{margin:0 0 8px;color:#f5f5f5}.rarity-name.Common{color:#f5f5f5}.rarity-name.Rare{color:#5fa8ff}.rarity-name.Legendary{color:#ffd84d}.rarity-name.Exotic{color:#f5f5f5}.rarity-name.Mythical{color:#c77dff}.rarity-name.Unobtainable{color:#888}.card p{margin:0;color:var(--muted);line-height:1.55}.badge{display:inline-block;padding:4px 7px;border-radius:5px;background:#252d39;font-size:10px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;margin-bottom:10px}.Common{color:var(--common)}.Rare{color:var(--rare)}.Legendary{color:var(--legendary)}.Exotic{color:var(--exotic)}.Mythical{color:var(--mythical)}.Unobtainable{color:var(--unobtainable)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#11161f;color:#9ba5b5;cursor:pointer}.tab:hover,.tab.active{background:#1a202b;color:#fff;border-color:#3b4556}.database{display:grid;grid-template-columns:210px 1fr;gap:14px}.filters{height:max-content;position:sticky;top:86px;background:#0d1118;border:1px solid var(--line);border-radius:9px;padding:9px}.filter{width:100%;border:0;background:none;color:#939eae;text-align:left;padding:9px;border-radius:6px;cursor:pointer}.filter:hover,.filter.active{background:#171d27;color:#fff}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.detail{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:20px}.detail.open{display:flex}.detailbox{max-width:760px;width:100%;max-height:85vh;overflow:auto;background:#0e1219;border:1px solid var(--line);border-radius:12px;padding:22px}.detailtop{display:flex;justify-content:space-between;gap:10px}.close{border:0;background:#191f29;color:#fff;border-radius:7px;padding:7px 10px;cursor:pointer}
 .code{display:flex;justify-content:space-between;align-items:center;gap:10px}.copy{border:1px solid #364152;background:#181f2a;color:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow:auto}.column{background:#0b0f15;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:210px}.column h3{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#aeb6c3;margin:2px 4px 12px}.task{background:#151b25;border:1px solid #252e3c;border-radius:7px;padding:12px;margin-bottom:8px}.task small{display:block;color:#737e8f;margin-top:5px}.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.stat{background:#0f141c;border:1px solid var(--line);border-radius:9px;padding:16px}.stat strong{display:block;font-size:26px}.stat span{color:var(--muted);font-size:12px}.resource{cursor:pointer}.empty{padding:30px;text-align:center;color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 6vw;color:#657082;font-size:12px}
+
+/* Trello-style card grid for Skill Tree / Categories */
+.trello-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.trello-card{position:relative;background:#111622;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column;height:180px}
+.trello-card:hover{transform:translateY(-3px);border-color:#3b4556;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.trello-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:.2s}
+.trello-card:hover .trello-img{opacity:.6}
+.trello-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,.1) 0%,rgba(11,15,22,.92) 85%)}
+.trello-content{position:relative;z-index:2;margin-top:auto;padding:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.trello-content h3{margin:0;font-size:20px;font-weight:700;color:#fff}
+.trello-count{font-size:12px;font-weight:700;color:var(--muted);background:rgba(15,20,28,.8);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+
 @media(max-width:950px){.sidebar{width:72px;padding:18px 8px}.logo{font-size:0;text-align:center}.logo:after{content:'K';font-size:26px;color:var(--red2);font-weight:900}.navlabel{display:none}.nav button{font-size:0;text-align:center}.nav button:before{content:'•';font-size:18px}.main{margin-left:72px;width:calc(100% - 72px)}.database{grid-template-columns:1fr}.filters{position:static}.board{grid-template-columns:repeat(5,240px)}}
 </style>
 </head>
@@ -35,9 +47,23 @@ section{padding:44px 6vw}.sectionhead{display:flex;justify-content:space-between
 
 <section id="codes"><div class="sectionhead"><div><h2>Codes</h2><p>All current codes from the supplied game code.</p></div></div><div class="grid" id="codesGrid"></div></section>
 
-<section id="database"><div class="sectionhead"><div><h2>Game Database</h2><p id="count"></p></div></div>
+<section id="database">
+<div class="sectionhead"><div><h2>Game Database</h2><p id="count"></p></div></div>
 <div class="tabs" id="dbTabs"></div>
-<div class="database"><div class="filters" id="filters"></div><div><div class="results" id="results"></div><div class="empty" id="empty" style="display:none">No results found.</div></div></div></section>
+
+<div id="trelloSkillTreeContainer" style="margin-bottom:20px; display:none;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Skill Tree Categories</div>
+    <div class="trello-grid" id="trelloCategoriesGrid"></div>
+</div>
+
+<div class="database" id="databaseLayout">
+  <div class="filters" id="filters"></div>
+  <div>
+    <div class="results" id="results"></div>
+    <div class="empty" id="empty" style="display:none">No results found.</div>
+  </div>
+</div>
+</section>
 
 <section id="development"><div class="sectionhead"><div><h2>Development Board</h2><p>Trello-style public roadmap for KARMA.</p></div></div><div class="board"><div class="column"><h3>Backlog</h3><div class="task">New Content<small>Content</small></div><div class="task">Additional Clan Variants<small>Clans</small></div><div class="task">New Equipment<small>Items</small></div></div><div class="column"><h3>Planned</h3><div class="task">Complete Ability Catalog<small>Abilities</small></div><div class="task">Dōjutsu Progression Updates<small>Eyes</small></div><div class="task">World Expansion<small>World</small></div></div><div class="column"><h3>In Progress</h3><div class="task">Database Website<small>Website</small></div><div class="task">Combat Improvements<small>Combat</small></div><div class="task">UI Improvements<small>UI</small></div></div><div class="column"><h3>Testing</h3><div class="task">Jutsu Updates<small>Jutsu</small></div><div class="task">Progression Testing<small>Progression</small></div></div><div class="column"><h3>Completed</h3><div class="task">Catalog Documentation<small>Documentation</small></div><div class="task">Code Tracking<small>Community</small></div></div></div></section>
 
@@ -113,10 +139,35 @@ const eyes=[
 const jutsu={
 'Taijutsu':['Leaf Whirlwind','Powerful Impact','Primary Lotus','Dynamic Entry','Ascending Leaf','Dragon Fist','Diablo Kicks','Launch Kick','Rib Breaker','Wolf Fang Fist','Eight Gates','Reverse Lotus'],
 'Kenjutsu':['Air Cutter','Flash Cut','Flashing Strikes','Thrust','Tornado Dance',"Winter's Fury",'Ambush','Soaring Dragon Flash','Quick Draw','Nine-Head Strike'],
-'Fire':['Fireball','Fire Breath','Blazing Meteors','Great Fireball','Flaming Barrage','Fire Dragon Bullet','Flaming Eruption','Dragon Rush','Incinerating Breath','Flaming Dragon Missile','Flaming Dome'],
+'Fire': [
+    { name: "Fireball", rank: "Rank 1 (1 point)", videoUrl: "" },
+    { name: "Fire Breath", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/8b1dc967b3b3ba0890fcbfcbfd4eb60a" },
+    { name: "Blazing Meteors", rank: "Rank 6 (6 points)", videoUrl: "https://gyazo.com/f977e812b7700651be599e7252ec2cf9" },
+    { name: "Great Fireball", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/2cf0ab547764be9b4a9695e95f93292d" },
+    { name: "Flaming Barrage", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/0dbc3c8d50275bcf468c576db941b893" },
+    { name: "Dragon Rush", rank: "Rank 14 (14 points)", videoUrl: "https://gyazo.com/fe6a770aef45c2f56e5d14983636dfb0" },
+    { name: "Incinerating Breath", rank: "Rank 15 (15 points)", videoUrl: "https://gyazo.com/6639f9be2cdfcc1982ea2c61e4b8a321" },
+    { name: "Fire Dragon Bullet", rank: "Rank 10 (10 points)", videoUrl: "https://gyazo.com/7c921b113b9763ae465637c2302187fb" },
+    { name: "Flaming Eruption", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/4402aa88d024921731ac77516acfcf03" },
+    { name: "Flaming Dome", rank: "Rank 25 (20 points)", videoUrl: "https://gyazo.com/86fcdca7baa27695e216a1b6db1e9085" },
+    { name: "Flaming Dragon Missile", rank: "Rank 14 (14 points)", videoUrl: "https://gyazo.com/d40877771c60170b41da4696b5d5b361" }
+],
 'Water':['Water Dart','Water Bowl','Water Pillar','Water Shuriken','Water Darts','Water Prison','Hidden Mist','Water Cataclysm','Water Surf','Greater Flood'],
 'Wind':['Wind Blast','Wind Cyclone','Great Breakthrough','Violent Whirlwind','Vacuum Sphere','Vacuum Bullets','Silent Slash','Passing Typhoon','Violent Slam','Exploding Wind','Wind Breaker'],
-'Lightning':['Lightning Strike','Lightning Trap','Lightning Bolt','Lightning Discs','Chidori','Lightning Kick','Chidori Senbon','Lightning Fury','Rod Throw','Lightning Rage','Lightning Web','Lightning Balls','Chidori Blade','Stormy Weather'],
+'Lightning': [
+    { name: "Lightning Strike", rank: "Rank 1 (1 point)", videoUrl: "" },
+    { name: "Lightning Trap", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/33bc3e06223fcacd845bb966d2c70460" },
+    { name: "Lightning Bolt", rank: "Rank 1 (1 point)", videoUrl: "https://gyazo.com/b08b593b1e9a82dc13cc5e0571063cfd" },
+    { name: "Chidori", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/14ecb095dc26146016635467a99f58ee" },
+    { name: "Chidori Senbon", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/1015a99c0f32e43b7fdcfe4cf9bac759" },
+    { name: "Lightning Discs", rank: "Rank 4 (4 points)", videoUrl: "https://gyazo.com/9bf712cdb9c8f9bf926c4219e9818b43" },
+    { name: "Lightning Fury", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/140099bf868ceb7e747d4e83ce0d45fc" },
+    { name: "Lightning Rage", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/359f6c4518fcf01b4bd89cee6c0cdc45" },
+    { name: "Lightning Balls", rank: "Rank 13 (10 points)", videoUrl: "https://gyazo.com/346f3443e34675173ff249026de72709" },
+    { name: "Lightning Web", rank: "Rank 12 (12 points)", videoUrl: "https://gyazo.com/1a39af425873e15d00a20fa1ce6c993d" },
+    { name: "Chidori Blade", rank: "Rank 19 (16 points)", videoUrl: "https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3" },
+    { name: "Lightning Kick", rank: "Rank 8 (8 points)", videoUrl: "https://gyazo.com/1b0478aa118f1c49df215b59230ca5c3" }
+],
 'Earth':['Fissure','Earth Impact','Earth Pillar','Earth Spikes','Mud Wall','Rumble','Floating Rocks','Rock Gun','Great Earth Rampart','Earth Gloves','Great Earth Seal','Earth Clap','Seismic Slam'],
 'Medical':['Medical Ninjutsu','Chakra Transfer 1','Medical Ninjutsu 2','Scalpel Slash','Self Heal','Medical Ninjutsu 3','1st Chakra Enhanced Strength','Bone Breaker','Blood Drain','Flower Bomb','Health Sacrifice','2nd Chakra Enhanced Strength','Healing Circle','Ground Shock','Healing Chime','Self Heal 2','Creation Rebirth','3rd Chakra Enhanced Strength']
 };
@@ -143,15 +194,27 @@ const npcs=['Bandit','Manda','Gamabunta'];
 const bosses=['Manda — Sage Boss','Gamabunta — Sage Boss','1 Tailed Beast — Shukaku','2 Tailed Beast — Matatabi','3 Tailed Beast — Isobu','4 Tailed Beast — Son Gokū','5 Tailed Beast — Kokuō','6 Tailed Beast — Saiken','7 Tailed Beast — Chōmei','8 Tailed Beast — Gyūki','9 Tailed Beast — Kurama'];
 const rarityList=['Common','Rare','Legendary','Exotic','Mythical','Unobtainable'];
 
+// Predefined thumbnail banners matching the user's Trello style
+const elementImages = {
+    'Fire': 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=600&auto=format&fit=crop',
+    'Lightning': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop',
+    'Water': 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop',
+    'Wind': 'https://images.unsplash.com/photo-1509803874385-db7c23652552?q=80&w=600&auto=format&fit=crop',
+    'Earth': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop',
+    'Taijutsu': 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop',
+    'Kenjutsu': 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=600&auto=format&fit=crop',
+    'Medical': 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop'
+};
+
 const catalog={
 'Clans':clans.map(x=>({name:x[0],rarity:x[1],group:x[2],details:x[3],extra:x[4]})),
 'Dōjutsu':eyes.map(x=>({name:x[0],rarity:x[1],group:x[2],details:[]})),
 'Jutsu — Taijutsu':jutsu.Taijutsu.map(x=>({name:x,group:'Taijutsu',details:[]})),
 'Jutsu — Kenjutsu':jutsu.Kenjutsu.map(x=>({name:x,group:'Kenjutsu',details:[]})),
-'Jutsu — Fire':jutsu.Fire.map(x=>({name:x,group:'Fire',details:[]})),
+'Jutsu — Fire':jutsu.Fire.map(x=>({name:x.name,group:'Fire',rank:x.rank,videoUrl:x.videoUrl,details:[]})),
 'Jutsu — Water':jutsu.Water.map(x=>({name:x,group:'Water',details:[]})),
 'Jutsu — Wind':jutsu.Wind.map(x=>({name:x,group:'Wind',details:[]})),
-'Jutsu — Lightning':jutsu.Lightning.map(x=>({name:x,group:'Lightning',details:[]})),
+'Jutsu — Lightning':jutsu.Lightning.map(x=>({name:x.name,group:'Lightning',rank:x.rank,videoUrl:x.videoUrl,details:[]})),
 'Jutsu — Earth':jutsu.Earth.map(x=>({name:x,group:'Earth',details:[]})),
 'Jutsu — Medical':jutsu.Medical.map(x=>({name:x,group:'Medical',details:[]})),
 'Weapons':weapons.map(x=>({name:x,group:'Weapons',details:[]})),
@@ -166,20 +229,146 @@ const catalog={
 };
 
 let currentTab='Clans', currentFilter='all';
-function allEntries(){return Object.values(catalog).flat()}
-function tabs(){const el=document.getElementById('dbTabs');el.innerHTML=Object.keys(catalog).map(k=>`<button class="tab ${k===currentTab?'active':''}" onclick="selectTab('${k.replaceAll("'","\\'")}')">${k}</button>`).join('')}
-function filters(){const el=document.getElementById('filters');const values=currentTab==='Clans'?['all','Common','Rare','Legendary','Exotic']:currentTab==='Talents'?['all','Common','Rare','Legendary','Special']:[];el.innerHTML=values.length?values.map(v=>`<button class="filter ${currentFilter===v?'active':''}" onclick="setFilter('${v}')">${v==='all'?'All':v}</button>`).join(''):`<div style="color:#727d8e;padding:8px;font-size:12px">Use the global search for this category.</div>`}
-function selectTab(k){currentTab=k;currentFilter='all';tabs();filters();render()}
-function setFilter(v){currentFilter=v;filters();render()}
-function render(){const data=catalog[currentTab]||[];let q=(document.getElementById('search')?.value||'').trim().toLowerCase();let out=data.filter(x=>{const matchFilter=currentFilter==='all'||x.rarity===currentFilter;const hay=[x.name,x.rarity,x.group,(x.details||[]).join(' '),x.extra||''].join(' ').toLowerCase();return matchFilter&&(!q||hay.includes(q))});document.getElementById('count').textContent=`${out.length} entries shown in ${currentTab}`;const results=document.getElementById('results');const empty=document.getElementById('empty');if(!out.length){results.innerHTML='';empty.style.display='block';return}empty.style.display='none';results.innerHTML=out.map((x,i)=>`<button class="card" style="text-align:left;cursor:pointer" onclick='openDetail(${JSON.stringify(x).replaceAll("'","&#39;")})'>${x.rarity?`<span class="badge ${x.rarity}">${x.rarity}</span>`:''}<h3 class="rarity-name ${x.rarity||''}">${escapeHtml(x.name)}</h3><p>${escapeHtml(x.group||'')}</p>${x.extra?`<p style="margin-top:6px">Special Eye: ${escapeHtml(x.extra)}</p>`:''}</button>`).join('')}
-function globalSearch(){if(currentTab!=='Clans'){}render();if(document.getElementById('search').value)document.getElementById('database').scrollIntoView({behavior:'smooth'})}
-function openDetail(x){document.getElementById('detailTitle').innerHTML=`<h2 style="margin:0">${escapeHtml(x.name)}</h2><p style="color:#8893a3;margin-top:4px">${escapeHtml(x.group||'')}</p>`;let body='';if(x.rarity)body+=`<span class="badge ${x.rarity}">${escapeHtml(x.rarity)}</span>`;if(x.extra)body+=`<p style="margin:10px 0"><b>Special Eye:</b> ${escapeHtml(x.extra)}</p>`;if(Array.isArray(x.details)&&x.details.length){body+='<div style="margin-top:12px"><b>Skills / Entries</b><ul style="color:#a7b0bd;line-height:1.8">'+x.details.map(v=>`<li>${escapeHtml(v)}</li>`).join('')+'</ul></div>'}else body+='<p style="color:#8d98a8;margin-top:12px">Documentation entry. Add more details here as the live game documentation expands.</p>';document.getElementById('detailBody').innerHTML=body;document.getElementById('detail').classList.add('open')}
-function closeDetail(){document.getElementById('detail').classList.remove('open')}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function go(id,btn){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn?.classList.add('active')}
-function renderCodes(){document.getElementById('codesGrid').innerHTML=codes.map(([c,r])=>`<div class="card code"><div><span class="badge Rare">ACTIVE</span><h3>${c}</h3><p>${r} · Rank 5+</p></div><button class="copy" onclick="copyCode('${c}',this)">Copy</button></div>`).join('')}
-function copyCode(c,b){navigator.clipboard?.writeText(c);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1000)}
-tabs();filters();render();renderCodes();
+
+function tabs(){
+    const el=document.getElementById('dbTabs');
+    el.innerHTML=Object.keys(catalog).map(k=>`<button class="tab ${k===currentTab?'active':''}" onclick="selectTab('${k.replaceAll("'","\\'")}')">${k}</button>`).join('');
+}
+
+function filters(){
+    const el=document.getElementById('filters');
+    const values=currentTab==='Clans'?['all','Common','Rare','Legendary','Exotic']:currentTab==='Talents'?['all','Common','Rare','Legendary','Special']:[];
+    
+    if(currentTab.startsWith('Jutsu — ')){
+        el.innerHTML=`<div style="color:#727d8e;padding:8px;font-size:12px">Viewing Trello Skill Tree view. Select categories above or search below.</div>`;
+        return;
+    }
+    
+    el.innerHTML=values.length?values.map(v=>`<button class="filter ${currentFilter===v?'active':''}" onclick="setFilter('${v}')">${v==='all'?'All':v}</button>`).join(''):`<div style="color:#727d8e;padding:8px;font-size:12px">Use the global search for this category.</div>`;
+}
+
+function selectTab(k){
+    currentTab=k;
+    currentFilter='all';
+    tabs();
+    filters();
+    render();
+}
+
+function setFilter(v){
+    currentFilter=v;
+    filters();
+    render();
+}
+
+function render(){
+    const isJutsuRoot = currentTab === 'Jutsu — Fire' || currentTab === 'Jutsu — Water' || currentTab === 'Jutsu — Wind' || currentTab === 'Jutsu — Lightning' || currentTab === 'Jutsu — Earth' || currentTab === 'Jutsu — Taijutsu' || currentTab === 'Jutsu — Kenjutsu' || currentTab === 'Jutsu — Medical';
+    
+    const trelloContainer = document.getElementById('trelloSkillTreeContainer');
+    const dbLayout = document.getElementById('databaseLayout');
+    
+    if(currentTab.startsWith('Jutsu — ')){
+        trelloContainer.style.display = 'block';
+        dbLayout.style.display = 'grid'; // keep filter and grid side-by-side
+        
+        // Render Trello Skill Tree card selector
+        const jutsuCategories = ['Jutsu — Fire', 'Jutsu — Lightning', 'Jutsu — Water', 'Jutsu — Wind', 'Jutsu — Earth', 'Jutsu — Taijutsu', 'Jutsu — Kenjutsu', 'Jutsu — Medical'];
+        const gridEl = document.getElementById('trelloCategoriesGrid');
+        gridEl.innerHTML = jutsuCategories.map(cat => {
+            const elName = cat.replace('Jutsu — ', '');
+            const img = elementImages[elName] || elementImages['Fire'];
+            const count = (catalog[cat] || []).length;
+            const isActive = currentTab === cat;
+            return `
+                <div class="trello-card" style="${isActive?'border-color:var(--red2);box-shadow:0 0 16px rgba(215,25,32,0.3)':''}" onclick="selectTab('${cat}')">
+                    <img class="trello-img" src="${img}" alt="${elName}">
+                    <div class="trello-overlay"></div>
+                    <div class="trello-content">
+                        <h3>${elName}</h3>
+                        <span class="trello-count">${count}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    } else {
+        trelloContainer.style.display = 'none';
+        dbLayout.style.display = 'grid';
+    }
+
+    const data=catalog[currentTab]||[];
+    let q=(document.getElementById('search')?.value||'').trim().toLowerCase();
+    let out=data.filter(x=>{
+        const matchFilter=currentFilter==='all'||x.rarity===currentFilter;
+        const hay=[x.name,x.rarity,x.group,(x.details||[]).join(' '),x.extra||''].join(' ').toLowerCase();
+        return matchFilter&&(!q||hay.includes(q));
+    });
+    
+    document.getElementById('count').textContent=`${out.length} entries shown in ${currentTab}`;
+    const results=document.getElementById('results');
+    const empty=document.getElementById('empty');
+    
+    if(!out.length){
+        results.innerHTML='';
+        empty.style.display='block';
+        return;
+    }
+    
+    empty.style.display='none';
+    results.innerHTML=out.map((x,i)=>`
+        <button class="card" style="text-align:left;cursor:pointer" onclick='openDetail(${JSON.stringify(x).replaceAll("'","&#39;")})'>
+            ${x.rarity?`<span class="badge ${x.rarity}">${x.rarity}</span>`:''}
+            <h3>${x.name}</h3>
+            <p>${x.group||''} ${x.rank?`• ${x.rank}`:''}</p>
+        </button>
+    `).join('');
+}
+
+function openDetail(item){
+    const modal=document.getElementById('detail');
+    const title=document.getElementById('detailTitle');
+    const body=document.getElementById('detailBody');
+    
+    let videoSection="";
+    if(item.videoUrl){
+        videoSection=`<div style="margin-top:14px;"><a class="btn red" href="${item.videoUrl}" target="_blank">Watch Demonstration (Gyazo)</a></div>`;
+    }
+    
+    let detailsHtml="";
+    if(item.details && item.details.length){
+        detailsHtml=`<p style="margin-top:10px;color:var(--muted)"><strong>Abilities/Details:</strong><br>${item.details.join('<br>')}</p>`;
+    }
+    
+    title.innerHTML=`<h3 style="margin:0">${item.name}</h3>`;
+    body.innerHTML=`
+        ${item.rarity?`<span class="badge ${item.rarity}">${item.rarity}</span>`:''}
+        <p style="margin:4px 0"><strong>Category:</strong> ${item.group || currentTab}</p>
+        ${item.rank?`<p style="margin:4px 0"><strong>Requirement:</strong> ${item.rank}</p>`:''}
+        ${detailsHtml}
+        ${videoStyle=videoSection}
+    `;
+    modal.classList.add('open');
+}
+
+function closeDetail(){
+    document.getElementById('detail').classList.remove('open');
+}
+
+function globalSearch(val){
+    render();
+}
+
+function go(id,btn){
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    if(btn)btn.classList.add('active');
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+// Initialize Codes
+document.getElementById('codesGrid').innerHTML=codes.map(c=>`<div class="card code"><div><span class="badge">CODE</span><h3>${c[0]}</h3><p>${c[1]}</p></div><button class="copy" onclick="navigator.clipboard.writeText('${c[0]}')">Copy</button></div>`).join('');
+
+tabs();
+filters();
+render();
 </script>
 </body>
 </html>
